@@ -1,0 +1,29 @@
+export type ErrorCode =
+  "input" | "permission" | "missing" | "conflict" | "upstream" | "rate-limit";
+
+export class DomainError extends Error {
+  constructor(
+    readonly code: ErrorCode,
+    message: string,
+  ) {
+    super(message);
+    this.name = "DomainError";
+  }
+}
+
+export type Result<T> =
+  | { ok: true; value: T }
+  | { ok: false; code: ErrorCode | "internal"; message: string };
+export const ok = <T>(value: T): Result<T> => ({ ok: true, value });
+
+export function fromError(
+  error: unknown,
+): Extract<Result<never>, { ok: false }> {
+  if (error instanceof DomainError)
+    return { ok: false, code: error.code, message: error.message };
+  return {
+    ok: false,
+    code: "internal",
+    message: "Sequester could not complete this request. Try again.",
+  };
+}
