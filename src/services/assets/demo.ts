@@ -125,10 +125,20 @@ function demoScope(spec: CodeSpec) {
   );
 }
 
+/** One serial number identifies one device, so demo devices never share one. */
+export function demoSerials(rules: CodeSpec["serials"]) {
+  const listed = rules.flatMap((rule) =>
+    rule.kind === "list" ? rule.values : [],
+  );
+  return [...new Set(listed.length ? listed : [firstCode(rules)])].filter(
+    Boolean,
+  );
+}
+
 function demos(recall: Recall, spec: CodeSpec) {
   const group = demoScope(spec) ?? spec;
   const lot = firstCode(group.lots);
-  const serial = firstCode(group.serials);
+  const serials = demoSerials(group.serials);
   const date =
     "manufactureDates" in group
       ? group.manufactureDates?.[0]
@@ -140,7 +150,7 @@ function demos(recall: Recall, spec: CodeSpec) {
     ? eachBody + checkDigit(eachBody)
     : (id?.gtin ?? group.hibcDIs?.[0] ?? "");
   const family = recall.productCode || familyKey(recall.product);
-  return { lot, serial, mfg, id, each, family, model: group.models[0] };
+  return { lot, serials, mfg, id, each, family, model: group.models[0] };
 }
 
 export async function seedDemo(actor: string) {
@@ -198,7 +208,7 @@ export async function seedDemo(actor: string) {
     const { recall, spec } = await reading(number);
     const {
       lot,
-      serial,
+      serials,
       mfg,
       id,
       each,
@@ -236,9 +246,9 @@ export async function seedDemo(actor: string) {
           })
         : "";
     const examples = [
-      { model: associated, lot, serial, mfg },
-      { model: associated, lot, serial, mfg },
-      { model: associated, lot, serial, mfg },
+      { model: associated, lot, serial: serials[0], mfg },
+      { model: associated, lot, serial: serials[1], mfg },
+      { model: associated, lot, serial: serials[2], mfg },
       { model: associated, lot: "", serial: "", mfg: "" },
       {
         model: associated,
@@ -247,16 +257,19 @@ export async function seedDemo(actor: string) {
         mfg: "2000-01-01",
       },
       { model: alternate, lot: "", serial: "", mfg: "" },
-      ...(packaging ? [{ model: packaging, lot, serial, mfg }] : []),
+      ...(packaging
+        ? [{ model: packaging, lot, serial: serials[3], mfg }]
+        : []),
     ];
     for (const [position, example] of examples.entries()) {
+      if (serials.length && example.serial === undefined) continue;
       const key = "EQ-" + String(index * 10 + position + 1).padStart(4, "0");
       await ensure("Device", key, {
         Name: key,
         "Asset tag": key,
         Model: example.model,
         Lot: example.lot,
-        Serial: example.serial,
+        Serial: example.serial ?? "",
         "Manufacture date": example.mfg,
         Department: groups[(index + position) % 6]!,
         "Location detail": "Equipment bay " + (position + 1),
