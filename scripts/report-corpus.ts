@@ -22,7 +22,13 @@ type Fields = Pick<
 interface Label {
   number: string;
   split:
-    "template" | "evaluation" | "validation" | "holdout" | "fresh" | "final";
+    | "template"
+    | "evaluation"
+    | "validation"
+    | "holdout"
+    | "fresh"
+    | "final"
+    | "unseen";
   expected: Fields;
 }
 
@@ -38,17 +44,26 @@ const validation = readRows("corpus/validation.jsonl");
 const holdout = readRows("corpus/holdout.jsonl");
 const firstEvents = readRows("corpus/fresh-events.jsonl");
 const finalEvents = readRows("corpus/final-events.jsonl");
+const unseenEvents = readRows("corpus/unseen-events.jsonl");
 const freshLabels = readLabels("corpus/fresh-labels.json");
 const finalLabels = readLabels("corpus/final-labels.json");
+const unseenLabels = readLabels("corpus/unseen-labels.json");
 const labelled = [
   ...readLabels("corpus/labelled.json"),
   ...readLabels("corpus/validation-labels.json"),
   ...readLabels("corpus/holdout-labels.json"),
   ...freshLabels,
   ...finalLabels,
+  ...unseenLabels,
 ];
 const devEvents = new Set(raw.map(({ eventId }) => eventId));
-const newEvents = [...validation, ...holdout, ...firstEvents, ...finalEvents];
+const newEvents = [
+  ...validation,
+  ...holdout,
+  ...firstEvents,
+  ...finalEvents,
+  ...unseenEvents,
+];
 if (
   new Set(newEvents.map(({ eventId }) => eventId)).size !== newEvents.length ||
   newEvents.some(({ eventId }) => !eventId || devEvents.has(eventId))
@@ -60,6 +75,7 @@ if (
 for (const [split, references, records] of [
   ["fresh", freshLabels, firstEvents],
   ["final", finalLabels, finalEvents],
+  ["unseen", unseenLabels, unseenEvents],
 ] as const) {
   const numbers = new Set(records.map(({ number }) => number));
   if (
@@ -120,7 +136,8 @@ print("Development corpus (" + raw.length + ")");
 showCoverage(raw.map((recall) => specFor(recall.number)));
 for (const [name, records] of [
   ["March–June coverage (development rerun)", firstEvents],
-  ["July–October coverage (final)", finalEvents],
+  ["July–October coverage (development rerun)", finalEvents],
+  ["November 2024–February 2025 coverage (unseen)", unseenEvents],
 ] as const) {
   print("\n" + name + " (" + records.length + ")");
   showCoverage(records.map(({ number }) => specFor(number)));
@@ -132,6 +149,7 @@ for (const split of [
   "holdout",
   "fresh",
   "final",
+  "unseen",
 ] as const) {
   const group = labelled.filter((label) => label.split === split);
   print("\n" + split + " (" + group.length + ")");
@@ -154,15 +172,14 @@ for (const split of [
     };
     return { expected, predicted };
   });
-  const hasDateLabels =
-    split === "validation" ||
-    split === "holdout" ||
-    split === "fresh" ||
-    split === "final";
+  const hasDateLabels = split !== "template" && split !== "evaluation";
   const scoredFields = Object.entries(fields).filter(
     ([field]) =>
-      (split === "final" || field !== "distribution") &&
-      (split === "fresh" || split === "final" || field !== "restriction") &&
+      (split === "final" || split === "unseen" || field !== "distribution") &&
+      (split === "fresh" ||
+        split === "final" ||
+        split === "unseen" ||
+        field !== "restriction") &&
       (hasDateLabels || (field !== "manufacture" && field !== "expiry")),
   );
   if (hasDateLabels) {
