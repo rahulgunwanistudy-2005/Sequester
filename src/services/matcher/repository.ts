@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import {
   chunks,
+  limited,
   marks,
   rows,
   setting,
@@ -169,12 +170,11 @@ export async function listMatches(
       : "",
   ].join(" ");
   const found = await rows<MatchRow>(
-    `SELECT m.data,m.proof,d.decision ${activeRows} WHERE r.number=? AND r.parser_version=? AND m.object_id>? ${filters} ORDER BY m.object_id LIMIT ?`,
+    `SELECT m.data,m.proof,d.decision ${activeRows} WHERE r.number=? AND r.parser_version=? AND m.object_id>? ${filters} ORDER BY m.object_id ${limited(limit)}`,
     number,
     parserVersion,
     after,
     ...(target ? [target] : []),
-    limit,
   );
   return found.map((row) => ({
     ...unpack(row.data),

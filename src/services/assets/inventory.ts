@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import {
   chunks,
+  limited,
   marks,
   rows,
   saveSetting,
@@ -193,10 +194,10 @@ export async function inventoryPage(after: string, limit: number) {
   const pointer = await setting<InventoryPointer>("inventory");
   if (!pointer) return { pointer: null, devices: [], next: "" };
   const page = await rows<{ data: Device | string }>(
-    "SELECT data FROM device_index WHERE generation=? AND object_id>? ORDER BY object_id LIMIT ?",
+    "SELECT data FROM device_index WHERE generation=? AND object_id>? ORDER BY object_id " +
+      limited(limit),
     pointer.generation,
     after,
-    limit,
   );
   const devices = page.map(({ data }) => unpack(data));
   return {

@@ -45,6 +45,12 @@ export const unpack = <T>(value: T | string): T =>
 export const stamp = () => new Date().toISOString();
 export const marks = (length: number) =>
   Array.from({ length }, () => "?").join(",");
+/** Forge SQL refuses a bound LIMIT, so page sizes are inlined as checked integers. */
+export const limited = (size: number) => {
+  if (!Number.isInteger(size) || size < 1 || size > 1000)
+    throw new RangeError("Invalid page size");
+  return "LIMIT " + size;
+};
 export const chunks = <T>(list: T[], size: number) =>
   Array.from({ length: Math.ceil(list.length / size) }, (_, i) =>
     list.slice(i * size, (i + 1) * size),

@@ -21,7 +21,9 @@ export function describe(error: unknown) {
   if (!(error instanceof Error)) return "unknown";
   const cause =
     error.cause instanceof Error ? " <- " + error.cause.message : "";
-  return (error.name + ": " + error.message + cause).slice(0, 500);
+  const { code, context } = error as { code?: unknown; context?: unknown };
+  const extra = code ? " " + JSON.stringify({ code, context }) : "";
+  return (error.name + ": " + error.message + cause + extra).slice(0, 500);
 }
 
 export function fromError(
