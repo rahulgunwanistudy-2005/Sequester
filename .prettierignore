@@ -1,0 +1,5 @@
+package-lock.json
+corpus/raw.jsonl
+corpus/labelled.json
+static/app/dist
+coverage

@@ -1,0 +1,53 @@
+{
+  "name": "sequester",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . && node scripts/check-tokens.mjs",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "corpus:pull": "node --import tsx scripts/pull-corpus.ts",
+    "corpus:report": "node --import tsx scripts/report-corpus.ts",
+    "bench:match": "node --import tsx scripts/bench-match.ts",
+    "check:manifest": "node scripts/check-manifest.mjs"
+  },
+  "dependencies": {
+    "@atlaskit/button": "25.8.2",
+    "@atlaskit/tokens": "^11",
+    "@forge/api": "8.5.0",
+    "@forge/bridge": "7.3.0",
+    "@forge/events": "3.0.10",
+    "@forge/kvs": "2.1.2",
+    "@forge/realtime": "1.0.3",
+    "@forge/resolver": "2.0.2",
+    "@forge/sql": "4.0.10",
+    "@forge/teamwork-graph": "^5.3.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.4",
+    "@forge/manifest": "13.11.0",
+    "@types/node": "^22",
+    "@types/react": "^18.3",
+    "@types/react-dom": "^18.3",
+    "@vitest/coverage-v8": "3.2.7",
+    "eslint": "9.39.4",
+    "fast-check": "^4.10",
+    "prettier": "^3.9",
+    "tsx": "^4.23",
+    "typescript": "5.9.3",
+    "typescript-eslint": "^8.64",
+    "vite": "6.4.6",
+    "vitest": "3.2.7"
+  }
+}
