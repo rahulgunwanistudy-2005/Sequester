@@ -980,3 +980,17 @@ dialog .actions {
 .ann-restriction {
   text-decoration-color: var(--ds-border-warning);
 }
+
+.choices {
+  display: grid;
+  gap: var(--ds-space-100);
+  margin: 0 0 var(--ds-space-200);
+  padding: 0;
+  border: 0;
+}
+.choices legend {
+  padding: 0;
+  margin-bottom: var(--ds-space-100);
+  font: var(--ds-font-body-small);
+  font-weight: var(--ds-font-weight-semibold);
+}

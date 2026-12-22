@@ -117,21 +117,21 @@ function Checklist({
           busy={action.busy}
           submit={() => update({ step: "remedy", remedy, note })}
         >
-          <label className="field">
-            Remedy
-            <select
-              aria-label="Remedy"
-              value={remedy}
-              onChange={(e) => setRemedy(e.target.value as Remedy | "")}
-            >
-              <option value="">Select a remedy</option>
-              {remedies.map(([key, label]) => (
-                <option value={key} key={key}>
-                  {label}
-                </option>
-              ))}
-            </select>
-          </label>
+          <fieldset className="choices">
+            <legend>Remedy</legend>
+            {remedies.map(([key, label]) => (
+              <label className="check" key={key}>
+                <input
+                  type="radio"
+                  name={"remedy-" + item.device.id}
+                  value={key}
+                  checked={remedy === key}
+                  onChange={() => setRemedy(key)}
+                />
+                {label}
+              </label>
+            ))}
+          </fieldset>
           <label className="field">
             Evidence or escalation notes
             <textarea
