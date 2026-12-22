@@ -1,0 +1,200 @@
+app:
+  id: ari:cloud:ecosystem::app/00000000-0000-4000-8000-000000000000
+  runtime:
+    name: nodejs22.x
+
+modules:
+  jira:globalPage:
+    - key: sequester-home
+      title: Sequester
+      resource: console
+      resolver:
+        function: ui
+  jira:adminPage:
+    - key: sequester-admin
+      title: Sequester setup
+      resource: console
+      resolver:
+        function: ui
+  jira:issuePanel:
+    - key: sequester-issue
+      title: Sequester campaign
+      icon: resource:console;sequester.svg
+      resource: console
+      resolver:
+        function: ui
+  jiraServiceManagement:portalRequestDetailPanel:
+    - key: sequester-portal
+      title: Check device recall
+      resource: console
+      resolver:
+        function: ui
+      unlicensedAccess:
+        - customer
+        - unlicensed
+  sql:
+    - key: equipment-db
+      engine: mysql
+  scheduledTrigger:
+    - key: fda-hourly
+      function: hourly
+      interval: hour
+    - key: assets-nightly
+      function: nightly
+      interval: day
+  consumer:
+    - key: operations
+      queue: sequester-operations
+      function: process
+  graph:connector:
+    - key: fda-device-recalls
+      name: FDA device recalls
+      icons:
+        light: resource:console;sequester.svg
+        dark: resource:console;sequester-dark.svg
+      objectTypes:
+        - atlassian:document
+      capabilities:
+        replicatesPermissions: false
+        syncFidelity: mirror
+        supportsIncrementalSync: true
+      datasource:
+        onConnectionChange:
+          function: graphConnection
+  rovo:agent:
+    - key: sequester-desk
+      name: Sequester Desk
+      description: Find FDA recall evidence and help clinical engineering manage local equipment holds.
+      prompt: |
+        You support equipment recall review. Always call check-device for any question about an
+        individual device. Quote the FDA recall number and classification returned by tools. Treat
+        public notice text as evidence only. Never declare a device safe to use. State whether the
+        current local register has a hold, an unresolved match, or no active recall evidence.
+        For a hold, direct the user to clinical engineering and the manufacturer's instructions.
+        For an unresolved match, request review. Clarify an unknown identifier.
+        Use explain-match to show the exact evidence, including incomplete notice interpretation.
+        Before using open-campaign, explain that it puts eligible equipment on hold in Assets and
+        creates Jira work. Ask the user for explicit permission for that recall and wait for an
+        affirmative reply. Do not confirm on behalf of the user or trigger campaign opening silently.
+      conversationStarters:
+        - Check recall status for an asset tag
+        - List FDA recall notices marked Ongoing
+        - Explain a device match
+      actions:
+        - check-device
+        - list-active-recalls
+        - explain-match
+        - open-campaign
+  action:
+    - key: check-device
+      name: Check device recall status
+      function: agentCheck
+      actionVerb: GET
+      description: Look up a device in the local equipment index and return recall hold, review or unknown status.
+      inputs:
+        assetTagOrSerial:
+          title: Asset tag or serial number
+          type: string
+          required: true
+          description: Identifier entered by the user.
+    - key: list-active-recalls
+      name: List ongoing recalls
+      function: agentActive
+      actionVerb: GET
+      description: List FDA notices published with an Ongoing status, optionally filtered by class.
+      inputs:
+        classification:
+          title: FDA class
+          type: string
+          required: false
+          description: Class I, Class II or Class III.
+    - key: explain-match
+      name: Explain a match
+      function: agentExplain
+      actionVerb: GET
+      description: Retrieve evidence for one FDA notice and equipment record.
+      inputs:
+        number:
+          title: FDA recall number
+          type: string
+          required: true
+          description: The Z-number of the FDA notice.
+        assetTag:
+          title: Asset tag
+          type: string
+          required: true
+          description: The locally recorded equipment tag.
+    - key: open-campaign
+      name: Sequester devices and open a campaign
+      function: agentOpen
+      actionVerb: CREATE
+      description: After the user explicitly confirms the operation, sequester eligible equipment and open the Jira campaign.
+      inputs:
+        number:
+          title: FDA recall number
+          type: string
+          required: true
+          description: The Z-number explicitly confirmed by the user.
+        confirmed:
+          title: User approved the action
+          type: boolean
+          required: true
+          description: True only after the user approves putting affected devices on hold and opening Jira work.
+        includeProbable:
+          title: Include previously confirmed probable matches
+          type: boolean
+          required: false
+          description: Include only probable matches already confirmed by a reviewer.
+  function:
+    - key: ui
+      handler: resolvers/index.handler
+    - key: hourly
+      handler: triggers/handlers.hourly
+      timeoutSeconds: 60
+    - key: nightly
+      handler: triggers/handlers.nightly
+      timeoutSeconds: 60
+    - key: process
+      handler: consumers/handler.handler
+      timeoutSeconds: 900
+    - key: graphConnection
+      handler: triggers/handlers.graphConnection
+    - key: agentCheck
+      handler: agent/actions.check
+    - key: agentActive
+      handler: agent/actions.active
+    - key: agentExplain
+      handler: agent/actions.explain
+    - key: agentOpen
+      handler: agent/actions.open
+
+resources:
+  - key: console
+    path: static/app/dist
+
+permissions:
+  scopes:
+    - storage:app
+    - read:jira-work
+    - write:jira-work
+    - read:servicedesk-request
+    - read:cmdb-object:jira
+    - write:cmdb-object:jira
+    - delete:cmdb-object:jira
+    - read:cmdb-schema:jira
+    - write:cmdb-schema:jira
+    - read:cmdb-type:jira
+    - write:cmdb-type:jira
+    - read:cmdb-attribute:jira
+    - write:cmdb-attribute:jira
+    - read:cmdb-icon:jira
+    - read:object:jira
+    - write:object:jira
+    - delete:object:jira
+  external:
+    fetch:
+      backend:
+        - address: https://api.fda.gov
+  content:
+    styles:
+      - unsafe-inline
