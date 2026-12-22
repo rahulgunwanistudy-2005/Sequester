@@ -90,12 +90,12 @@ async function rematch(job: Extract<Job, { type: "rematch" }>) {
   const list = await rows<{ number: string }>(
     `SELECT r.number FROM recall r LEFT JOIN campaign c ON c.id=r.number
      WHERE r.number>? AND (r.report_date>=? OR c.state IN ('opening','open','closing'))
-     ORDER BY r.number LIMIT 30`,
+     ORDER BY r.number LIMIT 60`,
     job.before ?? "",
     daysAgo(90).replace(/^(\d{4})(\d\d)(\d\d)$/, "$1-$2-$3"),
   );
   await each(list, ({ number }) => matchInventory(number));
-  if (list.length === 30) {
+  if (list.length === 60) {
     await enqueue({ type: "rematch", before: list.at(-1)!.number });
     return "more";
   }
@@ -111,7 +111,7 @@ async function work(job: Job) {
       return;
     case "seed": {
       const records = await seedDemo(job.actor);
-      for (const number of records) await matchInventory(number);
+      for (const number of records) await enqueue({ type: "match", number });
       await enqueue({ type: "rematch" });
       await allConnections();
       return;

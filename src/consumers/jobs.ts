@@ -28,11 +28,17 @@ export const jobSchema = z.discriminatedUnion("type", [
 ]);
 export type Job = z.infer<typeof jobSchema>;
 
+// Matching runs share one lane because they replace each other's results.
+// A hold re-reads live equipment, so it never waits behind background matching.
+const matching: Job["type"][] = ["poll", "match", "rematch", "graph"];
+export const lane = (job: Job) =>
+  matching.includes(job.type) ? "sequester-matching" : "sequester-mutations";
+
 const queue = new Queue({ key: "sequester-operations" });
 export async function enqueue(job: Job, delayInSeconds?: number) {
   return queue.push({
     body: job,
-    concurrency: { key: "sequester-mutations", limit: 1 },
+    concurrency: { key: lane(job), limit: 1 },
     delayInSeconds,
   });
 }
