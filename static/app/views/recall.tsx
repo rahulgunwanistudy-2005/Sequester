@@ -27,6 +27,7 @@ import {
   tierName,
   useAction,
   useData,
+  usePolling,
 } from "../ui";
 import { CampaignView } from "./campaign";
 
@@ -455,6 +456,13 @@ export default function RecallPage({
     (entry) => entry.tier === "probable" && entry.decision === "confirmed",
   ).length;
   const campaign = data?.campaign;
+  usePolling(
+    (feedback !== "" && !campaign && data?.opening?.phase !== "error") ||
+      (campaign?.state === "opening" && data?.opening?.phase !== "error") ||
+      (campaign?.state === "closing" && data?.closing?.phase !== "error") ||
+      (!!data && !data.summary.current && data.matchJob?.phase !== "error"),
+    refresh,
+  );
   return (
     <>
       <div className="breadcrumb">
@@ -536,14 +544,13 @@ export default function RecallPage({
               Refresh
             </Button>
           </div>
-          {feedback && <Notice>{feedback}</Notice>}
+          {feedback && !campaign && <Notice>{feedback}</Notice>}
           {data.matchJob?.phase === "error" && (
             <Notice kind="danger">{data.matchJob.message}</Notice>
           )}
           {!data.summary.current && (
             <Notice kind="warning">
-              A current match is pending. Refresh after the inventory job
-              completes.
+              Checking this notice against the current equipment index.
             </Notice>
           )}
           {data.summary.current && !data.summary.inventory && (
@@ -758,7 +765,7 @@ export default function RecallPage({
               setConfirm(false);
               setSelected("campaign");
               setFeedback(
-                "Campaign job queued. Check progress after the next refresh.",
+                "Campaign queued. Progress appears here as each step completes.",
               );
               refresh();
             })

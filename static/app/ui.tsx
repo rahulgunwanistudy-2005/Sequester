@@ -153,6 +153,23 @@ export function useData<T>(
   return { ...state, refresh };
 }
 
+/** Repeats a read while a background job is running. */
+export function usePolling(active: boolean, refresh: () => void) {
+  const latest = useRef(refresh);
+  latest.current = refresh;
+  useEffect(() => {
+    if (!active) return;
+    const timer = setInterval(() => latest.current(), 4000);
+    return () => clearInterval(timer);
+  }, [active]);
+}
+
+export function elapsed(minutes: number) {
+  if (minutes < 120) return minutes + " min";
+  if (minutes < 2880) return (minutes / 60).toFixed(1) + " h";
+  return (minutes / 1440).toFixed(1) + " days";
+}
+
 export function useAction() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");

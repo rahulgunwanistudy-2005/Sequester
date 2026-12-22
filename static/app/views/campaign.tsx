@@ -18,6 +18,7 @@ import {
   Notice,
   Spinner,
   useAction,
+  elapsed,
   useData,
 } from "../ui";
 
@@ -227,9 +228,7 @@ export function CampaignView({
         ))}
         <div>
           <strong>
-            {totals.minutes === null
-              ? "—"
-              : totals.minutes.toLocaleString() + " min"}
+            {totals.minutes === null ? "—" : elapsed(totals.minutes)}
           </strong>
           <span>FDA report to first hold</span>
         </div>

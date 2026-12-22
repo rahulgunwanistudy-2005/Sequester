@@ -11,11 +11,12 @@ import {
   Spinner,
   useAction,
   useData,
+  usePolling,
 } from "../ui";
 
 export default function InventoryPage() {
   const [after, setAfter] = useState("");
-  const [queued, setQueued] = useState(false);
+  const [queued, setQueued] = useState<string>();
   const state = useData<{
     pointer: InventoryPointer | null;
     devices: Device[];
@@ -24,6 +25,15 @@ export default function InventoryPage() {
   }>("inventory", { after }, true);
   const action = useAction();
   const data = state.data;
+  // The previous job's timestamp tells a finished sync from an older one.
+  const finished =
+    queued !== undefined &&
+    data?.job?.at !== queued &&
+    data?.job?.phase === "done";
+  const running =
+    (queued !== undefined && !finished && data?.job?.phase !== "error") ||
+    data?.job?.phase === "working";
+  usePolling(running, () => void state.refresh());
   return (
     <>
       <header className="page-head">
@@ -46,7 +56,7 @@ export default function InventoryPage() {
             onClick={() =>
               void action.run(async () => {
                 await request("sync");
-                setQueued(true);
+                setQueued(data?.job?.at ?? "");
                 void state.refresh();
               })
             }
@@ -57,11 +67,9 @@ export default function InventoryPage() {
       </header>
       {action.error && <Notice kind="danger">{action.error}</Notice>}
       {state.error && <Notice kind="danger">{state.error}</Notice>}
-      {(queued || data?.job?.phase === "working") && (
+      {(running || finished) && (
         <Notice>
-          {data?.job?.phase === "done"
-            ? "Equipment sync complete."
-            : "Equipment sync queued. Refresh to check progress."}
+          {finished ? "Equipment sync complete." : "Reading Assets equipment."}
         </Notice>
       )}
       {data?.job?.phase === "error" && (
