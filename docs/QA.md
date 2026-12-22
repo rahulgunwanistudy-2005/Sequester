@@ -7,7 +7,7 @@
 - [x] FDA corpus report, event-disjoint evaluation, and 5,000-device in-memory benchmark.
 - [x] Regression checks for FDA continuation boundaries, multi-product identity and lot associations, HIBC DIs, and explicit software restrictions.
 - [x] Chromium preview in light, dark and mobile layouts. Looked up a captured recall, applied a simulated hold, checked portal and issue surfaces, verified the close gate, exported CSV, and checked setup.
-- [ ] Run the authenticated `forge lint` command after registration.
+- [x] Authenticated `forge lint` after registration.
 
 The local browser preview uses public notice fixtures instead of hosted Atlassian services. It verifies the controls and visual states. A hosted smoke test must exercise the actual Forge resolver, Assets, Jira, and Teamwork Graph.
 

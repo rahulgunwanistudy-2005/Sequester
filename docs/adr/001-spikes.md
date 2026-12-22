@@ -1,6 +1,6 @@
 # 001 · Forge integration gates
 
-Status as of 22 December 2026. Forge CLI is signed in. Sequester has no registered app ID yet, so no hosted spike has run. [Hosted spike procedure](../../spikes/README.md).
+Status as of 22 December 2026. Sequester is registered and deployed to development. It is not installed on a site yet, so no hosted spike has run. [Hosted spike procedure](../../spikes/README.md).
 
 | Spike      | Evidence available                                                                      | Implementation path pending site verification                                                                         |
 | ---------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |

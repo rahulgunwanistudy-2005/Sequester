@@ -8,7 +8,7 @@ Hospitals can already buy recall management. ECRI [announced equipment matching 
 
 ## Try it on Jira
 
-**Release status.** The app builds and the local workflow has been tested. A registered Forge app, an installation link, a first-site test and a second-site install are pending. The all-zero app ID in [manifest.yml](manifest.yml) is a registration placeholder.
+**Release status.** The app is registered, passes `forge lint` and is deployed to the Forge development environment. The local workflow has been tested. An installation link, a first-site test and a second-site install are pending.
 
 1. Install Sequester from the Forge sharing link once it is available.
 2. In Atlassian Admin, open **Connected apps → Sequester → Connections** and connect **FDA device recalls**.
