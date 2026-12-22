@@ -42,6 +42,7 @@ const aqlResult = z
     isLast: z.boolean().optional(),
     last: z.boolean().optional(),
     hasMoreResults: z.boolean().optional(),
+    total: z.number().int().nonnegative().optional(),
   })
   .refine((page) => !!(page.values ?? page.objectEntries));
 const workspace = z.string().regex(/^[a-f0-9-]{32,36}$/i);
@@ -134,21 +135,21 @@ export function assetsClient(workspaceId: string, user = false) {
         );
         const objects = result.values ?? result.objectEntries ?? [];
         if (objects.length) yield objects;
-        if (
-          !objects.length ||
-          result.isLast ||
-          result.last ||
-          result.hasMoreResults === false
-        )
-          break;
-        if (
-          result.isLast === undefined &&
-          result.last === undefined &&
-          result.hasMoreResults === undefined &&
-          objects.length < limit
-        )
-          break;
         startAt += objects.length;
+        // Assets can report hasMoreResults: false on the first of several pages.
+        const last = result.isLast ?? result.last;
+        const more =
+          result.total !== undefined
+            ? startAt < result.total
+            : last !== undefined
+              ? !last
+              : (result.hasMoreResults ?? objects.length === limit);
+        if (more && !objects.length)
+          throw new DomainError(
+            "upstream",
+            "Assets returned an incomplete object list. Try again.",
+          );
+        if (!more) break;
       }
     },
   };

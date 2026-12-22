@@ -84,6 +84,33 @@ describe("Assets REST boundaries", () => {
     expect(quoteAql('a"b')).toBe('"a\\"b"');
   });
 
+  it("reads every page when Assets says hasMoreResults is false too early", async () => {
+    const entry = { objectKey: "SEQ-1", label: "Pump", attributes: [] };
+    const page = (first: number, length: number, isLast: boolean) => ({
+      values: Array.from({ length }, (_, index) => ({
+        ...entry,
+        id: first + index,
+      })),
+      total: 375,
+      isLast,
+      hasMoreResults: false,
+    });
+    const read = async () => {
+      const found = [];
+      for await (const objects of assetsClient(workspaceId).query("Name = x"))
+        found.push(...objects);
+      return found;
+    };
+    const answer = (body: unknown) =>
+      jira.mockImplementationOnce(async (_, schema) => schema.parse(body));
+    for (const first of [0, 100, 200]) answer(page(first, 100, false));
+    answer(page(300, 75, true));
+    expect(await read()).toHaveLength(375);
+    answer(page(0, 100, false));
+    answer(page(100, 0, false));
+    await expect(read()).rejects.toMatchObject({ code: "upstream" });
+  });
+
   it("refuses malformed workspace or object identifiers", () => {
     expect(() => assetsClient("../workspace")).toThrow();
     expect(() => assetsClient(workspaceId).object("88?")).toThrow();

@@ -292,7 +292,7 @@ export function FeedPage({
             <div className="detail-line">
               <span>Last sync</span>
               <strong>
-                {feed?.inventory ? day(feed.inventory.at) : "Pending"}
+                {feed?.inventory ? moment(feed.inventory.at) : "Pending"}
               </strong>
             </div>
             <button className="text-button" onClick={setup}>
