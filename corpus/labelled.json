@@ -1,0 +1,3722 @@
+[
+  {
+    "number": "Z-2693-2026",
+    "split": "evaluation",
+    "expected": {
+      "models": [
+        "0052-0023-JP",
+        "0052-3025-JP"
+      ],
+      "udiDIs": [
+        "00813502011449"
+      ],
+      "lots": [],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "partial"
+    }
+  },
+  {
+    "number": "Z-3123-2026",
+    "split": "evaluation",
+    "expected": {
+      "models": [
+        "DYKM1414",
+        "DYNJ38145F"
+      ],
+      "udiDIs": [
+        "10889942481293",
+        "40889942481294",
+        "10193489277173",
+        "40193489277174"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "24HBS933",
+            "24HBT600"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "partial"
+    }
+  },
+  {
+    "number": "Z-0128-2027",
+    "split": "evaluation",
+    "expected": {
+      "models": [
+        "PRT-01184-000",
+        "PRT-01172-000"
+      ],
+      "udiDIs": [
+        "00855573007860"
+      ],
+      "lots": [],
+      "serials": [],
+      "allUnits": true,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2383-2026",
+    "split": "evaluation",
+    "expected": {
+      "models": [
+        "ASK-07155-MGU"
+      ],
+      "udiDIs": [
+        "10801902210217"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "33F25C0798"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-3107-2026",
+    "split": "evaluation",
+    "expected": {
+      "models": [
+        "59553",
+        "83945B"
+      ],
+      "udiDIs": [
+        "10809160010518",
+        "10809160444269"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "330274",
+            "331036",
+            "332995",
+            "333957",
+            "338894",
+            "330827",
+            "330907",
+            "333956",
+            "350340",
+            "351266",
+            "373674"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "partial"
+    }
+  },
+  {
+    "number": "Z-2764-2026",
+    "split": "evaluation",
+    "expected": {
+      "models": [
+        "CDS984556N"
+      ],
+      "udiDIs": [
+        "10198459266621",
+        "40198459266622"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "26EDA285",
+            "26DDA718",
+            "26BDB740",
+            "26ADB079",
+            "26ADA161",
+            "25KDB472",
+            "25GDA213"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2620-2026",
+    "split": "evaluation",
+    "expected": {
+      "models": [
+        "AMS17729"
+      ],
+      "udiDIs": [],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "237663",
+            "237901",
+            "237957",
+            "238041",
+            "238084",
+            "238085",
+            "238146",
+            "238197",
+            "238589",
+            "239157",
+            "239216",
+            "239337",
+            "239386",
+            "239943",
+            "240269",
+            "240633",
+            "240705",
+            "240903",
+            "240904",
+            "241034",
+            "241223",
+            "241224",
+            "241313"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2678-2026",
+    "split": "evaluation",
+    "expected": {
+      "models": [
+        "0052-3025"
+      ],
+      "udiDIs": [
+        "00885672009793",
+        "00813502010664"
+      ],
+      "lots": [],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "partial"
+    }
+  },
+  {
+    "number": "Z-3215-2026",
+    "split": "evaluation",
+    "expected": {
+      "models": [
+        "S3610",
+        "S2610",
+        "S2000",
+        "S1610"
+      ],
+      "udiDIs": [
+        "04059237000235"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "SPEC-07265",
+            "SPEC-11121",
+            "SPEC-11281",
+            "SPEC-12096",
+            "SPEC-13305",
+            "SPEC-14403",
+            "SPEC-15587",
+            "SPEC-15282",
+            "SPEC-20071",
+            "SPEC-20348",
+            "SPEC-20351",
+            "SPEC-20591",
+            "SPEC-20605",
+            "SPEC-23473",
+            "SPEC-23941",
+            "SPEC-23950",
+            "SPEC-23975",
+            "SPEC-24507",
+            "SPEC-24558",
+            "SPEC-24582",
+            "SPEC-24611"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0306-2027",
+    "split": "evaluation",
+    "expected": {
+      "models": [
+        "EG36-J10UR"
+      ],
+      "udiDIs": [
+        "04961333239573",
+        "04961333239580",
+        "04961333239597",
+        "04961333239603",
+        "04961333239627",
+        "04961333248919",
+        "04961333248926",
+        "04961333248933",
+        "04961333248957",
+        "04961333252756"
+      ],
+      "lots": [],
+      "serials": [],
+      "allUnits": true,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2941-2026",
+    "split": "evaluation",
+    "expected": {
+      "models": [
+        "ME2010",
+        "MPX5305-C",
+        "MPX5300-C"
+      ],
+      "udiDIs": [
+        "10885403236235",
+        "10885403274619",
+        "10885403237218"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "26025260",
+            "26035455",
+            "26055528"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "partial"
+    }
+  },
+  {
+    "number": "Z-0405-2027",
+    "split": "evaluation",
+    "expected": {
+      "models": [
+        "TH-5"
+      ],
+      "udiDIs": [],
+      "lots": [],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "partial"
+    }
+  },
+  {
+    "number": "Z-2579-2026",
+    "split": "evaluation",
+    "expected": {
+      "models": [
+        "867232"
+      ],
+      "udiDIs": [
+        "00884838102842"
+      ],
+      "lots": [],
+      "serials": [
+        {
+          "kind": "list",
+          "values": [
+            "US001A002F",
+            "US001A00AW",
+            "US001A00C9",
+            "US001A00EW",
+            "US001A00F0",
+            "US001A00GM",
+            "US001A00N4",
+            "US001A00PB",
+            "US001A00PZ",
+            "US001A00R1",
+            "US001A00VU",
+            "US001A00Z4",
+            "US001A013T",
+            "US001A018A",
+            "US001A018R"
+          ]
+        }
+      ],
+      "allUnits": false,
+      "confidence": "partial"
+    }
+  },
+  {
+    "number": "Z-0229-2027",
+    "split": "evaluation",
+    "expected": {
+      "models": [
+        "M001195260"
+      ],
+      "udiDIs": [
+        "08714729839378"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "37818211",
+            "37881104",
+            "37942459",
+            "38002443",
+            "38224536",
+            "38415913",
+            "38595894",
+            "38595895",
+            "38629331",
+            "38687224",
+            "38904567",
+            "38904568",
+            "38916620",
+            "38970937",
+            "38990576",
+            "38990842",
+            "39027322"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0369-2027",
+    "split": "evaluation",
+    "expected": {
+      "models": [
+        "11327600"
+      ],
+      "udiDIs": [
+        "04056869063317"
+      ],
+      "lots": [],
+      "serials": [
+        {
+          "kind": "list",
+          "values": [
+            "180361",
+            "180569",
+            "180607"
+          ]
+        }
+      ],
+      "allUnits": false,
+      "confidence": "partial"
+    }
+  },
+  {
+    "number": "Z-3195-2026",
+    "split": "evaluation",
+    "expected": {
+      "models": [
+        "C-M112-2-500"
+      ],
+      "udiDIs": [],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "P22E159"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2841-2026",
+    "split": "evaluation",
+    "expected": {
+      "models": [
+        "QUANTUM 4FRONT 2"
+      ],
+      "udiDIs": [],
+      "lots": [],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "partial"
+    }
+  },
+  {
+    "number": "Z-0563-2027",
+    "split": "evaluation",
+    "expected": {
+      "models": [
+        "AR31030"
+      ],
+      "udiDIs": [
+        "05700571108451"
+      ],
+      "lots": [],
+      "serials": [],
+      "allUnits": true,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-3266-2026",
+    "split": "evaluation",
+    "expected": {
+      "models": [
+        "DYNJ81325A"
+      ],
+      "udiDIs": [
+        "10195327270360",
+        "40195327270361"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "23HBB258"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0077-2027",
+    "split": "evaluation",
+    "expected": {
+      "models": [
+        "49332"
+      ],
+      "udiDIs": [
+        "10680651493320",
+        "30680651493324"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "GL25271CXA",
+            "GL25296CXA",
+            "GL26076CXA"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "partial"
+    }
+  },
+  {
+    "number": "Z-3109-2026",
+    "split": "evaluation",
+    "expected": {
+      "models": [
+        "KRIV26-02"
+      ],
+      "udiDIs": [
+        "10809160460481"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "1658438"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "partial"
+    }
+  },
+  {
+    "number": "Z-2611-2026",
+    "split": "evaluation",
+    "expected": {
+      "models": [
+        "DYNJ909090B",
+        "CDS982523M"
+      ],
+      "udiDIs": [
+        "10195327652432",
+        "10195327560591"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "24EBL051",
+            "24GBG271",
+            "24ALA227",
+            "24BLA369",
+            "24CLA108",
+            "24CLA518",
+            "24DLA082",
+            "24ELB053",
+            "24ILA112"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "partial"
+    }
+  },
+  {
+    "number": "Z-3234-2026",
+    "split": "evaluation",
+    "expected": {
+      "models": [
+        "781153",
+        "781253"
+      ],
+      "udiDIs": [],
+      "lots": [],
+      "serials": [
+        {
+          "kind": "list",
+          "values": [
+            "23035",
+            "23003",
+            "23021",
+            "23028",
+            "35028",
+            "35068",
+            "35083",
+            "35074",
+            "35049",
+            "35004",
+            "35006",
+            "35011",
+            "35015",
+            "35050",
+            "35076"
+          ]
+        }
+      ],
+      "allUnits": false,
+      "confidence": "partial"
+    }
+  },
+  {
+    "number": "Z-2480-2026",
+    "split": "evaluation",
+    "expected": {
+      "models": [
+        "DYNC1816",
+        "DYND10350"
+      ],
+      "udiDIs": [
+        "10080196990627",
+        "40080196990628",
+        "10080196028665",
+        "40080196028666"
+      ],
+      "lots": [],
+      "serials": [],
+      "allUnits": true,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-3072-2026",
+    "split": "evaluation",
+    "expected": {
+      "models": [
+        "DYNDH1487A"
+      ],
+      "udiDIs": [
+        "10193489484311"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "25AMD225",
+            "25BMA495",
+            "25GMD834",
+            "25HMJ685",
+            "26AMD781",
+            "26DMI370",
+            "26FMG952",
+            "26FMJ739"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2930-2026",
+    "split": "evaluation",
+    "expected": {
+      "models": [
+        "60-1060"
+      ],
+      "udiDIs": [
+        "30389701011975",
+        "00389701011974"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "0001441871"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "partial"
+    }
+  },
+  {
+    "number": "Z-2880-2026",
+    "split": "evaluation",
+    "expected": {
+      "models": [
+        "6N319UL"
+      ],
+      "udiDIs": [
+        "00842768001406"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "U1"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2881-2026",
+    "split": "evaluation",
+    "expected": {
+      "models": [
+        "7C219UL"
+      ],
+      "udiDIs": [
+        "00842768014321"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "U2"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0069-2027",
+    "split": "evaluation",
+    "expected": {
+      "models": [
+        "76769"
+      ],
+      "udiDIs": [
+        "20809160118228"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "333606"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "partial"
+    }
+  },
+  {
+    "number": "Z-0439-2027",
+    "split": "evaluation",
+    "expected": {
+      "models": [
+        "555501"
+      ],
+      "udiDIs": [
+        "04260160470310"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "S260605"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-3152-2026",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "10809160455128"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "AB5002"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2600-2026",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "00813502013009"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "2038707",
+            "2045782"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0497-2027",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "10607567108407"
+      ],
+      "lots": [],
+      "serials": [
+        {
+          "kind": "list",
+          "values": [
+            "CH217677I5"
+          ]
+        }
+      ],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2747-2026",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "10198459280559"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "25DBF430"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-3154-2026",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "10809160490822"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "AB5002",
+            "AB4003"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0528-2027",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "00860012073528",
+        "00860012073573",
+        "00860012073504"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "000114"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-3153-2026",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "10809160322154"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "AB5002",
+            "AB4003"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2599-2026",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "00813502012996"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "2038639"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0494-2027",
+    "split": "template",
+    "expected": {
+      "models": [
+        "5183000",
+        "5191000"
+      ],
+      "udiDIs": [],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "32520670",
+            "32522190",
+            "32522802"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "partial"
+    }
+  },
+  {
+    "number": "Z-0222-2027",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "10195594772482"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "964798"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-3151-2026",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "10809160410325"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "AB4003"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0219-2027",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "00382602846379"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "761270"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2454-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "ACC011142",
+        "DYNJ8407"
+      ],
+      "udiDIs": [
+        "10198459721342",
+        "10198459704543"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "26DBB599"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "partial"
+    }
+  },
+  {
+    "number": "Z-0214-2027",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "10887488369013"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "443986"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2602-2026",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "00813502013467"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "2041530"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2971-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "6123S"
+      ],
+      "udiDIs": [],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "AOCIA6123"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0162-2027",
+    "split": "template",
+    "expected": {
+      "models": [
+        "70-6762"
+      ],
+      "udiDIs": [],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "2530M-01"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2972-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "6123N"
+      ],
+      "udiDIs": [],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "AOCIA6123"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2434-2026",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "10198459632297"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "26AMB067"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0172-2027",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "10195327005412"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "23JMA378"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0515-2027",
+    "split": "template",
+    "expected": {
+      "models": [
+        "1214-02"
+      ],
+      "udiDIs": [
+        "00816734020975"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "244736"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0336-2027",
+    "split": "template",
+    "expected": {
+      "models": [
+        "PSN7772S"
+      ],
+      "udiDIs": [
+        "10889950001810"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "0125005HF",
+            "0125028HF"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-3094-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "PBOCGLN17"
+      ],
+      "udiDIs": [
+        "10198956345133"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "NGKV3390"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2722-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "430013-13"
+      ],
+      "udiDIs": [
+        "00886874113486"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "3074LA0500",
+            "1124LA0200",
+            "2124LA0400",
+            "1134LA0700",
+            "1144LA0500",
+            "7154LA0200",
+            "6164LA0800",
+            "1084LA0300",
+            "3164LAA800",
+            "4084LA0500",
+            "4124LA0600",
+            "1274LA0500",
+            "2294LA0200",
+            "1274LA0400",
+            "4284LA0800",
+            "6324LA0200",
+            "1324LA0300",
+            "4154LA0400",
+            "2284LA0100",
+            "4144LA1300",
+            "3324LA0500",
+            "2354LA0500",
+            "7144LA0500",
+            "4294LA0700",
+            "3374LA0400",
+            "5264LA0700",
+            "3224LA0500",
+            "3424LA0200",
+            "1394LA0100"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2415-2026",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "10198459627330",
+        "10198459567988"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "25KBA971"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0205-2027",
+    "split": "template",
+    "expected": {
+      "models": [
+        "AE621X"
+      ],
+      "udiDIs": [
+        "05391523442800"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "65705261"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2538-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "I550BF6C",
+        "I505BF9C"
+      ],
+      "udiDIs": [
+        "10653160339748",
+        "10653160339687"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "2025093090"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "partial"
+    }
+  },
+  {
+    "number": "Z-2761-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "OEV321UH"
+      ],
+      "udiDIs": [
+        "04953170418723"
+      ],
+      "lots": [],
+      "serials": [
+        {
+          "kind": "list",
+          "values": [
+            "7503474",
+            "7503477",
+            "7503479",
+            "7503263",
+            "7503264",
+            "7503262",
+            "7503261",
+            "7503260",
+            "7503259",
+            "7503335"
+          ]
+        }
+      ],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0505-2027",
+    "split": "template",
+    "expected": {
+      "models": [
+        "M238"
+      ],
+      "udiDIs": [
+        "00852720008275"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "B04AUG26"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-3048-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "ACC010741",
+        "DYKMBNDL199A"
+      ],
+      "udiDIs": [
+        "10195327515515",
+        "10193489848540"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "24LBB138"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "partial"
+    }
+  },
+  {
+    "number": "Z-0412-2027",
+    "split": "template",
+    "expected": {
+      "models": [
+        "DI-2004"
+      ],
+      "udiDIs": [
+        "00810190980705"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "103611",
+            "106802"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0344-2027",
+    "split": "template",
+    "expected": {
+      "models": [
+        "PSN392V"
+      ],
+      "udiDIs": [
+        "10889950001285"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "0924005HF",
+            "0924006HF",
+            "0924007HF",
+            "0925019HF",
+            "0925023HF",
+            "0925033HF",
+            "0925049HF",
+            "0925050HF",
+            "0925051HF",
+            "0925055HF"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0516-2027",
+    "split": "template",
+    "expected": {
+      "models": [
+        "1214-02D"
+      ],
+      "udiDIs": [
+        "00816734021507"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "245290",
+            "245321"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0561-2027",
+    "split": "template",
+    "expected": {
+      "models": [
+        "JACK338-03"
+      ],
+      "udiDIs": [
+        "10809160386194"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "1692090"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "partial"
+    }
+  },
+  {
+    "number": "Z-2462-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "5521-B-400"
+      ],
+      "udiDIs": [
+        "07613327026061"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "TYX7OB"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2529-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "110040242"
+      ],
+      "udiDIs": [
+        "00889024681989"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "099475"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2516-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "4063"
+      ],
+      "udiDIs": [],
+      "lots": [],
+      "serials": [
+        {
+          "kind": "list",
+          "values": [
+            "D89539",
+            "D89540",
+            "D89543",
+            "D89559",
+            "D89563",
+            "D89564",
+            "D89577",
+            "D8959"
+          ]
+        }
+      ],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0524-2027",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "00889795128140"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "6160918126"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2866-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "0250070540"
+      ],
+      "udiDIs": [],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "24297FG2",
+            "24306FG2",
+            "24344FG2",
+            "25007FG2",
+            "25065FG2",
+            "25091FG2",
+            "25168FG2"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2864-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "0250070640"
+      ],
+      "udiDIs": [
+        "07613327061475"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "24284FG2",
+            "24289FG2",
+            "24313FG2",
+            "24322FG2",
+            "24338FG2",
+            "24344FG2",
+            "24351FG2",
+            "25009FG2",
+            "25036FG2",
+            "25062FG2",
+            "25091FG2",
+            "25129FG2",
+            "25161FG2"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0271-2027",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "10888277668843"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "45025120094",
+            "45025120253"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-3276-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "797423",
+        "797417"
+      ],
+      "udiDIs": [],
+      "lots": [],
+      "serials": [
+        {
+          "kind": "list",
+          "values": [
+            "500062",
+            "500063",
+            "500064",
+            "500065",
+            "500066",
+            "500074",
+            "500075",
+            "500076",
+            "500077",
+            "500078",
+            "520006",
+            "520014",
+            "520015",
+            "520016",
+            "520017",
+            "520018",
+            "520019",
+            "520020",
+            "520021",
+            "520025",
+            "520026",
+            "520027",
+            "520028",
+            "520029",
+            "520060",
+            "520062",
+            "520065"
+          ]
+        }
+      ],
+      "allUnits": false,
+      "confidence": "partial"
+    }
+  },
+  {
+    "number": "Z-0346-2027",
+    "split": "template",
+    "expected": {
+      "models": [
+        "PSN8695P"
+      ],
+      "udiDIs": [
+        "10889950001926"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "0624001HF",
+            "0624004HF",
+            "0624010HF"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0396-2027",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "00878953004044",
+        "00878953008981"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "1100949284",
+            "1100949288",
+            "1100949293",
+            "1100949299",
+            "1100949301",
+            "1100949322",
+            "1100949328"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0535-2027",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "04026575205943"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "2627181"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2427-2026",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "10198459409431"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "25KBB755"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-3053-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "DYNJ63375C"
+      ],
+      "udiDIs": [
+        "10193489851823"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "23LMC035"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2738-2026",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "20763000946689"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "0231650870",
+            "C232227220"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0273-2027",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "10889942754496"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "26FBV563",
+            "26ABH473"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0207-2027",
+    "split": "template",
+    "expected": {
+      "models": [
+        "AE623X"
+      ],
+      "udiDIs": [
+        "05391523442824"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "65705263"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0272-2027",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "10198459142031"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "CDS840215P"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2539-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "DYNDH1068",
+        "PHS234706I"
+      ],
+      "udiDIs": [
+        "10889942172122",
+        "10198459330278"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "25JLB029"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "partial"
+    }
+  },
+  {
+    "number": "Z-2596-2026",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "10195327458188"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "24ABO124"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-3315-2026",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "00884838122239",
+        "00884838128576"
+      ],
+      "lots": [],
+      "serials": [
+        {
+          "kind": "list",
+          "values": [
+            "42055",
+            "42287"
+          ]
+        }
+      ],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2870-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "475635"
+      ],
+      "udiDIs": [
+        "00887868507823"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "67818770"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2535-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "DYNJRA1590"
+      ],
+      "udiDIs": [
+        "10193489284829"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "25JLA522"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0427-2027",
+    "split": "template",
+    "expected": {
+      "models": [
+        "4220443"
+      ],
+      "udiDIs": [],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "26GP7665"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2897-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "9323-5310"
+      ],
+      "udiDIs": [
+        "04719886908060"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "25FC58"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2751-2026",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "00191506042547"
+      ],
+      "lots": [],
+      "serials": [
+        {
+          "kind": "list",
+          "values": [
+            "106247020"
+          ]
+        }
+      ],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2544-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "DYNDH1215"
+      ],
+      "udiDIs": [
+        "10889942550876"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "2025092390"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2527-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "110040240"
+      ],
+      "udiDIs": [
+        "00889024681965"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "099458"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2741-2026",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "00607567700406"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "3000547797"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2588-2026",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "10195327538491"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "24ABO130"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2753-2026",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "00810087180126"
+      ],
+      "lots": [],
+      "serials": [
+        {
+          "kind": "list",
+          "values": [
+            "1-217-0053",
+            "1-21C-0078",
+            "1-223-0099",
+            "1-225-0106",
+            "1-225-0107",
+            "1-229-0172"
+          ]
+        }
+      ],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0345-2027",
+    "split": "template",
+    "expected": {
+      "models": [
+        "PSN387V"
+      ],
+      "udiDIs": [
+        "10889950001254"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "0925007HF",
+            "0925020HF"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0356-2027",
+    "split": "template",
+    "expected": {
+      "models": [
+        "1232040"
+      ],
+      "udiDIs": [],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "097921"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0337-2027",
+    "split": "template",
+    "expected": {
+      "models": [
+        "PSN632S"
+      ],
+      "udiDIs": [
+        "10889950001506"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "0125008HF",
+            "0125016HF",
+            "0125028HF",
+            "0125031HF"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-3100-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "PEVMETB37"
+      ],
+      "udiDIs": [
+        "10198956176041",
+        "10198956212039"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "NGKT2394"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0279-2027",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "10198459847752"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "26GBQ124"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0530-2027",
+    "split": "template",
+    "expected": {
+      "models": [
+        "386862"
+      ],
+      "udiDIs": [],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "5335702"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0459-2027",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "10198956101906"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "535540"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0339-2027",
+    "split": "template",
+    "expected": {
+      "models": [
+        "PSN683S"
+      ],
+      "udiDIs": [
+        "10889950001605"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "0124001HF",
+            "0124002HF",
+            "0125009HF",
+            "0125010HF",
+            "0125026HF",
+            "0125034HF",
+            "0125040HF",
+            "0125041HF"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2750-2026",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "00810087180126"
+      ],
+      "lots": [],
+      "serials": [
+        {
+          "kind": "list",
+          "values": [
+            "102174748",
+            "103355157",
+            "103432386",
+            "103480452",
+            "103547915",
+            "103836571",
+            "1-215-0040",
+            "1-226-0123",
+            "1-227-0129",
+            "1-228-0139",
+            "1-22C-0216",
+            "1-234-0276",
+            "1-237-0307",
+            "104015648",
+            "104993721",
+            "1-233-0266",
+            "1-236-0305",
+            "1-237-0307"
+          ]
+        }
+      ],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2737-2026",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "10195327388447"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "26DME172"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2759-2026",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "30695085407007"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "4293568",
+            "4293569",
+            "4297510",
+            "4297509",
+            "4326087",
+            "4337724",
+            "4337725",
+            "4346349"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0280-2027",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "10889942132669"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "26BBR121",
+            "25LBL570",
+            "25JBN486"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2885-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "9323-5333"
+      ],
+      "udiDIs": [
+        "04719886908084",
+        "04719886908091"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "25FB51"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2944-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "SEN21SPPMB"
+      ],
+      "udiDIs": [
+        "10888439504965"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "15463-1"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2545-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "PAIN1699A"
+      ],
+      "udiDIs": [
+        "10195327411107"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "25JLA719"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2790-2026",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "10198459098109"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "25AMJ225",
+            "25CMF838",
+            "24KME164",
+            "25DMB248",
+            "25FMD941",
+            "25GMB662",
+            "25GMG296"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2812-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "AMS13683A"
+      ],
+      "udiDIs": [],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "230451"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2922-2026",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "20612479214716"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "D5M3438FY"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0270-2027",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "10888277370661"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "31126040011F"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0413-2027",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "10198459776069"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "26FMH555"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-3147-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "FLEXS-150-QFT"
+      ],
+      "udiDIs": [
+        "00616258022895"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "8688750"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2954-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "5546068"
+      ],
+      "udiDIs": [
+        "09336472005542"
+      ],
+      "lots": [],
+      "serials": [
+        {
+          "kind": "list",
+          "values": [
+            "0003-1533"
+          ]
+        }
+      ],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0441-2027",
+    "split": "template",
+    "expected": {
+      "models": [
+        "105828-000",
+        "119900-000"
+      ],
+      "udiDIs": [
+        "00857534006691",
+        "00887761968639"
+      ],
+      "lots": [],
+      "serials": [
+        {
+          "kind": "list",
+          "values": [
+            "108578755"
+          ]
+        }
+      ],
+      "allUnits": false,
+      "confidence": "partial"
+    }
+  },
+  {
+    "number": "Z-2871-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "475640"
+      ],
+      "udiDIs": [
+        "00887868507830"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "67818792"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0557-2027",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "10198459726149"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "26GMB442"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-3030-2026",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "00854904006008"
+      ],
+      "lots": [],
+      "serials": [
+        {
+          "kind": "list",
+          "values": [
+            "CV-00272120",
+            "CV-0080080176",
+            "CV-01318490",
+            "CV-01-80102732",
+            "CV-80057523",
+            "CV-00494020-38"
+          ]
+        }
+      ],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2773-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "PED2-300-12"
+      ],
+      "udiDIs": [
+        "00763000448806"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "D062612"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0178-2027",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "10195327369743"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "23GBD734",
+            "23EBQ512"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-3259-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "NYES100-2"
+      ],
+      "udiDIs": [
+        "10860008955149"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "B0676"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0532-2027",
+    "split": "template",
+    "expected": {
+      "models": [
+        "653211U"
+      ],
+      "udiDIs": [],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "15035029"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0469-2027",
+    "split": "template",
+    "expected": {
+      "models": [
+        "1805"
+      ],
+      "udiDIs": [],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "3-26-552512"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "partial"
+    }
+  },
+  {
+    "number": "Z-3307-2026",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "00884838125698",
+        "00884838128422"
+      ],
+      "lots": [],
+      "serials": [
+        {
+          "kind": "list",
+          "values": [
+            "56000",
+            "56001",
+            "56005",
+            "56010",
+            "56012"
+          ]
+        }
+      ],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-3036-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "5700209"
+      ],
+      "udiDIs": [
+        "00195278679284"
+      ],
+      "lots": [],
+      "serials": [
+        {
+          "kind": "list",
+          "values": [
+            "SWT25250001TA",
+            "SWT25360001TA",
+            "SWT25360002TA",
+            "SWT24090006TA",
+            "SWT25100001TA",
+            "SWT25120002TA",
+            "SWT24140007TA",
+            "SWT24150008TA",
+            "SWT25100004TA",
+            "SWT24050001TA",
+            "SWT25110003TA",
+            "SWT24180011TA",
+            "SWT25120003TA",
+            "SWT25230001TA",
+            "SWT25230002TA",
+            "SWT25110009TA",
+            "SWT25110010TA",
+            "SWT25230003TA",
+            "SWT25230005TA",
+            "SWT25230006TA",
+            "SWT25230004TA",
+            "SWT25260001TA",
+            "SWT31240012TA"
+          ]
+        }
+      ],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-3035-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "PS-0523CJDA"
+      ],
+      "udiDIs": [
+        "00821925044531"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "FR490902"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-3033-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "113821-600",
+        "114148-000"
+      ],
+      "udiDIs": [
+        "00857534006349"
+      ],
+      "lots": [],
+      "serials": [
+        {
+          "kind": "list",
+          "values": [
+            "10005189",
+            "10005190",
+            "10004463",
+            "10004997"
+          ]
+        }
+      ],
+      "allUnits": false,
+      "confidence": "partial"
+    }
+  },
+  {
+    "number": "Z-2898-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "9323-5312"
+      ],
+      "udiDIs": [
+        "04719886908077"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "25FC64"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2699-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "CIAS-800033"
+      ],
+      "udiDIs": [
+        "10850061082029"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "1779407586392-0",
+            "1779138889952-0",
+            "1778173992342-0"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0443-2027",
+    "split": "template",
+    "expected": {
+      "models": [
+        "116118-000",
+        "119900-000"
+      ],
+      "udiDIs": [
+        "00857534006691",
+        "00887761968639"
+      ],
+      "lots": [],
+      "serials": [
+        {
+          "kind": "list",
+          "values": [
+            "108842519",
+            "109343482",
+            "109370104"
+          ]
+        }
+      ],
+      "allUnits": false,
+      "confidence": "partial"
+    }
+  },
+  {
+    "number": "Z-3032-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "PT-SQ-001"
+      ],
+      "udiDIs": [],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "200035",
+            "200036",
+            "200037",
+            "200038",
+            "200039",
+            "200040",
+            "30028"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2811-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "78322"
+      ],
+      "udiDIs": [
+        "20199150023251",
+        "00199150023257"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "0232862787"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2869-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "475630"
+      ],
+      "udiDIs": [
+        "00887868507816"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "67954534"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-3091-2026",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "00840861101535",
+        "00840861101597"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "26AXGF014",
+            "26AXGF018"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0269-2027",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "10080196913589"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "31124090032F",
+            "31125080028F",
+            "31126050023F",
+            "31126060021F"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2414-2026",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "10653160350507"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "2025110490"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0550-2027",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "07640172344002"
+      ],
+      "lots": [],
+      "serials": [
+        {
+          "kind": "list",
+          "values": [
+            "FXX.0062",
+            "FXX.0065",
+            "FXX.0067",
+            "FXX.0068",
+            "FXX.0069",
+            "FXX.0070",
+            "FXX.0071",
+            "FXX.0072",
+            "FXX.0073",
+            "FXX.0074",
+            "FXX.0075",
+            "FXX.0076",
+            "FXX.0077",
+            "FXX.0082",
+            "FXX.0083",
+            "FXX.0084",
+            "FXX.0085",
+            "FXX.0086",
+            "FXX.0087",
+            "FXX.0088",
+            "FXX.0089",
+            "FXX.0090",
+            "FXX.0092",
+            "FXX.0093",
+            "FXX.0098",
+            "FXX.0099",
+            "FXX.0100",
+            "FXX.0101",
+            "FXX.0103",
+            "FXX.0104",
+            "FXX.0105",
+            "FXX.0106",
+            "FXX.0107",
+            "FXX.0108",
+            "FXX.0110"
+          ]
+        }
+      ],
+      "allUnits": false,
+      "confidence": "partial"
+    }
+  },
+  {
+    "number": "Z-3217-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "1-200-0320"
+      ],
+      "udiDIs": [
+        "00841709105791",
+        "00841709105876"
+      ],
+      "lots": [],
+      "serials": [
+        {
+          "kind": "list",
+          "values": [
+            "V2899738"
+          ]
+        }
+      ],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-3137-2026",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "10198459445941"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "25HLA462",
+            "25HLA916",
+            "25JLA847",
+            "25LLA298",
+            "26CLA372"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-3210-2026",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "10198459020612"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "25GBP246"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-3018-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "CFBC-5502B"
+      ],
+      "udiDIs": [
+        "10845854042472"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "1513167"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0519-2027",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "10198459318481",
+        "10195327093044"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "26EBJ287"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2987-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "1500-1030",
+        "1500-1035"
+      ],
+      "udiDIs": [
+        "00840097513225",
+        "00840097513232"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "A00064",
+            "A09829"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "partial"
+    }
+  },
+  {
+    "number": "Z-2752-2026",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "00191506043643"
+      ],
+      "lots": [],
+      "serials": [
+        {
+          "kind": "list",
+          "values": [
+            "106205893",
+            "106450787",
+            "107392777",
+            "107476023",
+            "108017345",
+            "108521214",
+            "108577158",
+            "108695934",
+            "109072152",
+            "109484718",
+            "109892816"
+          ]
+        }
+      ],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0264-2027",
+    "split": "template",
+    "expected": {
+      "models": [
+        "1103-161620"
+      ],
+      "udiDIs": [
+        "00840097505244"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "A02979"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0433-2027",
+    "split": "template",
+    "expected": {
+      "models": [
+        "A-4350.81"
+      ],
+      "udiDIs": [
+        "07630894811647"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "26508730"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-2530-2026",
+    "split": "template",
+    "expected": {
+      "models": [
+        "110040444"
+      ],
+      "udiDIs": [
+        "00889024681903"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "097487"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  },
+  {
+    "number": "Z-0570-2027",
+    "split": "template",
+    "expected": {
+      "models": [],
+      "udiDIs": [
+        "00380740186647",
+        "00380740208691"
+      ],
+      "lots": [],
+      "serials": [
+        {
+          "kind": "list",
+          "values": [
+            "M20A010265",
+            "M20A010484",
+            "M20A010485",
+            "M20A010486",
+            "M20A010487",
+            "M20A010523",
+            "M20A010527",
+            "M20A010530",
+            "M20A010541",
+            "M20A010556",
+            "M20A010557",
+            "M20A010562",
+            "M20A010563",
+            "M20A010566",
+            "M20A010572",
+            "M20A010573",
+            "M20A010549",
+            "M20A010552"
+          ]
+        }
+      ],
+      "allUnits": false,
+      "confidence": "full"
+    }
+  }
+]

@@ -1,0 +1,671 @@
+[
+  {
+    "number": "Z-2614-2025",
+    "split": "validation",
+    "expected": {
+      "models": ["10135910RH", "10135936RH"],
+      "udiDIs": ["10197344026500", "10197344026517"],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "EP241021",
+            "EP241114",
+            "EP241226",
+            "EP250213",
+            "EP240731",
+            "EP240814",
+            "EP240826",
+            "EP240903",
+            "EP240916",
+            "EP241003",
+            "EP241014",
+            "EP241028",
+            "EP241104",
+            "EP241112",
+            "EP241202",
+            "EP241209A",
+            "EP241219",
+            "EP241224",
+            "EP250114",
+            "EP250116",
+            "EP250204",
+            "EP250219"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "partial",
+      "manufactureDates": [],
+      "expiryDates": []
+    }
+  },
+  {
+    "number": "Z-2159-2025",
+    "split": "validation",
+    "expected": {
+      "models": ["MP05790"],
+      "udiDIs": ["04048675558736"],
+      "lots": [],
+      "serials": [],
+      "allUnits": true,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": []
+    }
+  },
+  {
+    "number": "Z-1528-2025",
+    "split": "validation",
+    "expected": {
+      "models": ["22714183-5"],
+      "udiDIs": ["00609038982649", "10609038982646", "20609038982643"],
+      "lots": [
+        {
+          "kind": "list",
+          "values": ["1555426"]
+        }
+      ],
+      "serials": [
+        {
+          "kind": "list",
+          "values": ["1555426"]
+        }
+      ],
+      "allUnits": false,
+      "confidence": "partial",
+      "manufactureDates": [],
+      "expiryDates": []
+    }
+  },
+  {
+    "number": "Z-2426-2025",
+    "split": "validation",
+    "expected": {
+      "models": ["M635TS70010"],
+      "udiDIs": ["08714729965732"],
+      "lots": [],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "partial",
+      "manufactureDates": [],
+      "expiryDates": []
+    }
+  },
+  {
+    "number": "Z-2141-2026",
+    "split": "validation",
+    "expected": {
+      "models": ["64037107"],
+      "udiDIs": ["10193489059137", "30193489059131"],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "89181",
+            "95326",
+            "95254",
+            "102287",
+            "102286",
+            "102706",
+            "105362",
+            "105558",
+            "108608",
+            "112242",
+            "112243",
+            "115437",
+            "118477",
+            "121180",
+            "121645",
+            "122708",
+            "126024",
+            "131603",
+            "136583",
+            "140860",
+            "142371",
+            "146728",
+            "147474",
+            "148571",
+            "152020",
+            "153175",
+            "163216",
+            "175580",
+            "176810",
+            "184394",
+            "191388",
+            "193141"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": []
+    }
+  },
+  {
+    "number": "Z-0992-2025",
+    "split": "validation",
+    "expected": {
+      "models": ["ART600", "ART690"],
+      "udiDIs": [
+        "10653160312727",
+        "00653160312720",
+        "10653160318019",
+        "00653160318012"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": ["2024110190", "2024092490"]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": []
+    }
+  },
+  {
+    "number": "Z-1016-2026",
+    "split": "validation",
+    "expected": {
+      "models": ["MDR107003LO"],
+      "udiDIs": ["40080196325901"],
+      "lots": [],
+      "serials": [],
+      "allUnits": true,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": []
+    }
+  },
+  {
+    "number": "Z-2084-2025",
+    "split": "validation",
+    "expected": {
+      "models": ["FEMII018A"],
+      "udiDIs": ["00069013031256"],
+      "lots": [],
+      "serials": [
+        {
+          "kind": "list",
+          "values": [
+            "130468",
+            "130599",
+            "130704",
+            "130848",
+            "130953",
+            "131048",
+            "131286",
+            "131430",
+            "131626",
+            "131774",
+            "131775",
+            "132004",
+            "132005",
+            "132510",
+            "BSLC0025",
+            "BSLC0121",
+            "BSLC0422",
+            "BSLC1115",
+            "BSLC1470",
+            "BSLC4161",
+            "BSLC4472",
+            "BSLC5041",
+            "BSLC5293",
+            "BSLC5842",
+            "BSLC6163",
+            "BSLC6164",
+            "BSLC7336",
+            "BSLC7794",
+            "BSLC8660",
+            "BSLC9148"
+          ]
+        }
+      ],
+      "allUnits": false,
+      "confidence": "partial",
+      "manufactureDates": [],
+      "expiryDates": []
+    }
+  },
+  {
+    "number": "Z-1977-2026",
+    "split": "validation",
+    "expected": {
+      "models": ["SLPC34-01", "SLPC34-02"],
+      "udiDIs": ["10809160450963", "10809160459904", "10809160511213"],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "1640169",
+            "1641409",
+            "1641410",
+            "1641411",
+            "1641412",
+            "1641413",
+            "1641414",
+            "1641415",
+            "1645684",
+            "1649576",
+            "1660882",
+            "1660883",
+            "1660884",
+            "1663896",
+            "1665768",
+            "1668809",
+            "1668810",
+            "1668812",
+            "1668813",
+            "1668814",
+            "1668815",
+            "1668816"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "partial",
+      "manufactureDates": [],
+      "expiryDates": []
+    }
+  },
+  {
+    "number": "Z-0318-2026",
+    "split": "validation",
+    "expected": {
+      "models": ["SW11678"],
+      "udiDIs": ["00386270000811"],
+      "lots": [],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": []
+    }
+  },
+  {
+    "number": "Z-2318-2026",
+    "split": "validation",
+    "expected": {
+      "models": [],
+      "udiDIs": ["00198953052488"],
+      "lots": [],
+      "serials": [
+        {
+          "kind": "list",
+          "values": [
+            "C4-25-001",
+            "C4-25-002",
+            "C4-26-001",
+            "C4-26-002",
+            "C4-26-004",
+            "C4-26-005"
+          ]
+        }
+      ],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": []
+    }
+  },
+  {
+    "number": "Z-2050-2026",
+    "split": "validation",
+    "expected": {
+      "models": ["PDSXL5"],
+      "udiDIs": ["00843193113979"],
+      "lots": [
+        {
+          "kind": "list",
+          "values": ["2026-0026"]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": []
+    }
+  },
+  {
+    "number": "Z-2267-2026",
+    "split": "validation",
+    "expected": {
+      "models": ["530184"],
+      "udiDIs": ["04046955156528", "04046955156511"],
+      "lots": [
+        {
+          "kind": "list",
+          "values": ["0062019858"]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": []
+    }
+  },
+  {
+    "number": "Z-2328-2026",
+    "split": "validation",
+    "expected": {
+      "models": ["CND0940"],
+      "udiDIs": ["07290120281745"],
+      "lots": [],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [
+        {
+          "from": "2025-02-03",
+          "to": "2026-02-23"
+        }
+      ],
+      "expiryDates": []
+    }
+  },
+  {
+    "number": "Z-1990-2026",
+    "split": "validation",
+    "expected": {
+      "models": ["150450204"],
+      "udiDIs": ["10603295533153"],
+      "lots": [
+        {
+          "kind": "list",
+          "values": ["1005229"]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": [
+        {
+          "from": "2035-10-31",
+          "to": "2035-10-31"
+        }
+      ]
+    }
+  },
+  {
+    "number": "Z-2039-2026",
+    "split": "validation",
+    "expected": {
+      "models": ["ART155A"],
+      "udiDIs": ["10653160316459", "00653160316452"],
+      "lots": [
+        {
+          "kind": "list",
+          "values": ["2025100890", "2026011290"]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": []
+    }
+  },
+  {
+    "number": "Z-2005-2026",
+    "split": "validation",
+    "expected": {
+      "models": ["10736515"],
+      "udiDIs": ["00809708121860"],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "01-26024-70",
+            "01-26026-70",
+            "01-26028-70",
+            "01-26030-70",
+            "02-26027-80",
+            "02-26028-80"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "partial",
+      "manufactureDates": [],
+      "expiryDates": []
+    }
+  },
+  {
+    "number": "Z-2342-2026",
+    "split": "validation",
+    "expected": {
+      "models": ["7170-20"],
+      "udiDIs": ["10350770007776"],
+      "lots": [
+        {
+          "kind": "list",
+          "values": ["30370714", "30373419", "30374048", "30378746"]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": []
+    }
+  },
+  {
+    "number": "Z-2222-2026",
+    "split": "validation",
+    "expected": {
+      "models": ["94965"],
+      "udiDIs": ["20643169454815"],
+      "lots": [
+        {
+          "kind": "list",
+          "values": ["0231665658", "C231786900"]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": []
+    }
+  },
+  {
+    "number": "Z-2193-2026",
+    "split": "validation",
+    "expected": {
+      "models": ["401908"],
+      "udiDIs": ["00885825007287"],
+      "lots": [
+        {
+          "kind": "list",
+          "values": ["3459566", "3623281", "4191726"]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": []
+    }
+  },
+  {
+    "number": "Z-2124-2026",
+    "split": "validation",
+    "expected": {
+      "models": ["DYNJ35363A", "SPTPCD10005"],
+      "udiDIs": [
+        "10884389516461",
+        "40884389516462",
+        "10080196228652",
+        "40080196228653"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": ["21BBP020", "24JBB041"]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": []
+    }
+  },
+  {
+    "number": "Z-2292-2026",
+    "split": "validation",
+    "expected": {
+      "models": [
+        "IN-28000",
+        "IN-10500",
+        "IN-10600",
+        "IN-16400",
+        "IN-16100",
+        "IN-28050"
+      ],
+      "udiDIs": [
+        "00810180350020",
+        "00810180350686",
+        "00810180350693",
+        "00810180350525",
+        "00810180350563",
+        "00810180350051"
+      ],
+      "lots": [],
+      "serials": [],
+      "allUnits": true,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": []
+    }
+  },
+  {
+    "number": "Z-2308-2026",
+    "split": "validation",
+    "expected": {
+      "models": ["409-375"],
+      "udiDIs": ["00844505000772"],
+      "lots": [
+        {
+          "kind": "list",
+          "values": ["122927"]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": [
+        {
+          "from": "2031-03-01",
+          "to": "2031-03-01"
+        }
+      ]
+    }
+  },
+  {
+    "number": "Z-2313-2026",
+    "split": "validation",
+    "expected": {
+      "models": ["40002-0403"],
+      "udiDIs": ["M335400031"],
+      "lots": [],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": []
+    }
+  },
+  {
+    "number": "Z-2280-2026",
+    "split": "validation",
+    "expected": {
+      "models": ["BENCH R-100"],
+      "udiDIs": [],
+      "lots": [],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "partial",
+      "manufactureDates": [],
+      "expiryDates": []
+    }
+  },
+  {
+    "number": "Z-2082-2026",
+    "split": "validation",
+    "expected": {
+      "models": [],
+      "udiDIs": ["08806141303497"],
+      "lots": [
+        {
+          "kind": "list",
+          "values": ["241023", "250305", "250415", "250527", "250625", "250905"]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": []
+    }
+  },
+  {
+    "number": "Z-2002-2026",
+    "split": "validation",
+    "expected": {
+      "models": ["K12-09098B"],
+      "udiDIs": ["00884450771310"],
+      "lots": [],
+      "serials": [],
+      "allUnits": true,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": []
+    }
+  },
+  {
+    "number": "Z-2031-2026",
+    "split": "validation",
+    "expected": {
+      "models": ["DYNJ905664I"],
+      "udiDIs": ["10195327487546", "40195327487547"],
+      "lots": [
+        {
+          "kind": "list",
+          "values": ["24KME456", "24HMJ900"]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": []
+    }
+  },
+  {
+    "number": "Z-1998-2026",
+    "split": "validation",
+    "expected": {
+      "models": ["66057897"],
+      "udiDIs": ["04260102133617"],
+      "lots": [],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "partial",
+      "manufactureDates": [],
+      "expiryDates": []
+    }
+  }
+]

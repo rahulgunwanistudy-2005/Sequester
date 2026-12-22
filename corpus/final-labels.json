@@ -1,0 +1,1141 @@
+[
+  {
+    "number": "Z-2475-2025",
+    "split": "final",
+    "expected": {
+      "models": ["00322US"],
+      "udiDIs": ["03607450011791"],
+      "lots": [],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "partial",
+      "manufactureDates": [],
+      "expiryDates": [],
+      "distributionDates": [],
+      "restrictions": []
+    },
+    "note": "The code field supplies identity only. No unit cohort is explicit."
+  },
+  {
+    "number": "Z-2528-2025",
+    "split": "final",
+    "expected": {
+      "models": ["5433742"],
+      "udiDIs": ["04046963594947"],
+      "lots": [
+        {
+          "kind": "list",
+          "values": ["37041185"]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": [
+        {
+          "from": "2030-03-19",
+          "to": "2030-03-19"
+        }
+      ],
+      "distributionDates": [],
+      "restrictions": []
+    }
+  },
+  {
+    "number": "Z-2328-2025",
+    "split": "final",
+    "expected": {
+      "models": ["160021", "10144626"],
+      "udiDIs": ["07630002808590"],
+      "lots": [],
+      "serials": [
+        {
+          "kind": "list",
+          "values": [
+            "13797",
+            "13801",
+            "13806",
+            "13855",
+            "13865",
+            "13981",
+            "13988",
+            "13989",
+            "14012",
+            "14015",
+            "14019",
+            "14034",
+            "14035",
+            "14042",
+            "14052",
+            "14054",
+            "14102",
+            "14109",
+            "14112",
+            "14113",
+            "14114",
+            "14115",
+            "14116",
+            "14121",
+            "14122",
+            "14123",
+            "14124",
+            "14126",
+            "14127",
+            "14128",
+            "14163",
+            "14168",
+            "14169",
+            "14170",
+            "14172",
+            "14177",
+            "14187",
+            "14188",
+            "14195",
+            "14197"
+          ]
+        },
+        {
+          "kind": "range",
+          "from": "13636",
+          "to": "13950"
+        },
+        {
+          "kind": "range",
+          "from": "13966",
+          "to": "14753"
+        }
+      ],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": [],
+      "distributionDates": [],
+      "restrictions": []
+    },
+    "note": "10144626 is the ESM board part number. The code text also supplies a composite alphanumeric UDI; the GTIN is stated separately. Serial intervals and listed serials are transcribed as written."
+  },
+  {
+    "number": "Z-2335-2025",
+    "split": "final",
+    "expected": {
+      "models": ["145 0261"],
+      "udiDIs": ["10758750009114"],
+      "lots": [],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": [],
+      "distributionDates": [],
+      "restrictions": [
+        {
+          "kind": "inventory-identifier"
+        }
+      ]
+    },
+    "note": "Affected GENs are 67 and above; the notice does not call GEN a lot."
+  },
+  {
+    "number": "Z-0033-2026",
+    "split": "final",
+    "expected": {
+      "models": ["MMT-5100JD1"],
+      "udiDIs": ["20763000649580"],
+      "lots": [
+        {
+          "kind": "list",
+          "values": ["HG81GLZ"]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": [],
+      "distributionDates": [],
+      "restrictions": []
+    }
+  },
+  {
+    "number": "Z-2322-2025",
+    "split": "final",
+    "expected": {
+      "models": ["33860"],
+      "udiDIs": ["15099590227173"],
+      "lots": [
+        {
+          "kind": "list",
+          "values": ["439163"]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": [],
+      "distributionDates": [],
+      "restrictions": []
+    }
+  },
+  {
+    "number": "Z-2539-2025",
+    "split": "final",
+    "expected": {
+      "models": ["MX2-3DCK"],
+      "udiDIs": [],
+      "lots": [],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": [],
+      "distributionDates": [
+        {
+          "from": "2022-04-25",
+          "to": "2025-07-08"
+        }
+      ],
+      "restrictions": []
+    },
+    "note": "The distribution period qualifies the all-serials statement."
+  },
+  {
+    "number": "Z-2297-2025",
+    "split": "final",
+    "expected": {
+      "models": [],
+      "udiDIs": ["08056304455505", "08056304455925"],
+      "lots": [],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [
+        {
+          "from": "2024-03-25",
+          "to": "2024-03-25"
+        },
+        {
+          "from": "2025-04-23",
+          "to": "2025-04-23"
+        },
+        {
+          "from": "2024-04-11",
+          "to": "2024-04-11"
+        },
+        {
+          "from": "2024-06-10",
+          "to": "2024-06-10"
+        },
+        {
+          "from": "2024-09-26",
+          "to": "2024-09-26"
+        },
+        {
+          "from": "2025-01-09",
+          "to": "2025-01-09"
+        },
+        {
+          "from": "2025-05-23",
+          "to": "2025-05-23"
+        }
+      ],
+      "expiryDates": [],
+      "distributionDates": [],
+      "restrictions": []
+    },
+    "note": "Each version is paired with one DI, a GS1 manufacture date, GS1 software version and a separate release date."
+  },
+  {
+    "number": "Z-2324-2025",
+    "split": "final",
+    "expected": {
+      "models": ["HRAM-PROC-10"],
+      "udiDIs": ["00816734022863"],
+      "lots": [
+        {
+          "kind": "list",
+          "values": ["24752"]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": [],
+      "distributionDates": [],
+      "restrictions": []
+    }
+  },
+  {
+    "number": "Z-2137-2025",
+    "split": "final",
+    "expected": {
+      "models": ["ES-TRAY-IV"],
+      "udiDIs": ["60888937026674"],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "344355",
+            "550009229",
+            "550009230",
+            "550009590",
+            "550013213"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": [],
+      "distributionDates": [],
+      "restrictions": []
+    }
+  },
+  {
+    "number": "Z-2102-2025",
+    "split": "final",
+    "expected": {
+      "models": ["8008000"],
+      "udiDIs": ["05030267166497", "05030267150649"],
+      "lots": [
+        {
+          "kind": "list",
+          "values": ["1240555", "1240793"]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": [],
+      "distributionDates": [],
+      "restrictions": []
+    }
+  },
+  {
+    "number": "Z-2069-2025",
+    "split": "final",
+    "expected": {
+      "models": [
+        "KC-50090",
+        "KC-50097",
+        "KC-50110",
+        "KC-50117",
+        "KC-50130",
+        "KC-50135",
+        "KC-50137",
+        "KC-50150",
+        "KC-50155",
+        "KC-50157",
+        "KC-50170",
+        "KC-50175",
+        "KC-50177",
+        "KC-50190",
+        "KC-50197",
+        "KC-52104",
+        "KC-52554",
+        "KC-52574",
+        "KC-52774",
+        "KC-55223",
+        "KC-55243"
+      ],
+      "udiDIs": [],
+      "lots": [],
+      "serials": [
+        {
+          "kind": "list",
+          "values": [
+            "580854",
+            "582278",
+            "528456",
+            "528457",
+            "531527",
+            "532301",
+            "586311",
+            "552924",
+            "528458",
+            "548885",
+            "548886",
+            "548887",
+            "548888",
+            "573259",
+            "529093",
+            "527387",
+            "528459",
+            "555044",
+            "568751",
+            "529072",
+            "529094",
+            "565748",
+            "584973",
+            "584974",
+            "586369",
+            "528460",
+            "528461",
+            "545943",
+            "565832",
+            "565831",
+            "567009",
+            "572398",
+            "587261",
+            "587262",
+            "528462",
+            "529076",
+            "550671",
+            "585011",
+            "552532",
+            "529073",
+            "588382",
+            "529074",
+            "548468",
+            "548469",
+            "548470",
+            "584975",
+            "589609",
+            "586115",
+            "586117",
+            "584976",
+            "580117",
+            "580855"
+          ]
+        }
+      ],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": [],
+      "distributionDates": [],
+      "restrictions": []
+    },
+    "note": "The parenthesized serial list for each of the 21 models is a separate cohort."
+  },
+  {
+    "number": "Z-2182-2025",
+    "split": "final",
+    "expected": {
+      "models": [
+        "040-02-0110U",
+        "040-02-0120U",
+        "040-02-0130U",
+        "040-02-0131U",
+        "040-02-0140U",
+        "040-02-0400U",
+        "040-02-0410U",
+        "040-02-0420U",
+        "040-02-0430U"
+      ],
+      "udiDIs": [],
+      "lots": [],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": [],
+      "distributionDates": [],
+      "restrictions": [
+        {
+          "kind": "batch-cutoff"
+        }
+      ]
+    },
+    "note": "First four lot digits encode months 2007 through 2012. Five trailing x characters are placeholders."
+  },
+  {
+    "number": "Z-0038-2026",
+    "split": "final",
+    "expected": {
+      "models": ["CLT-010"],
+      "udiDIs": ["00861589000108"],
+      "lots": [
+        {
+          "kind": "list",
+          "values": ["20261209"]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": [],
+      "distributionDates": [],
+      "restrictions": []
+    }
+  },
+  {
+    "number": "Z-2532-2025",
+    "split": "final",
+    "expected": {
+      "models": ["386594"],
+      "udiDIs": ["04251244503703"],
+      "lots": [
+        {
+          "kind": "list",
+          "values": ["800989"]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": [
+        {
+          "from": "2027-10-31",
+          "to": "2027-10-31"
+        }
+      ],
+      "distributionDates": [],
+      "restrictions": []
+    }
+  },
+  {
+    "number": "Z-2152-2025",
+    "split": "final",
+    "expected": {
+      "models": ["DSL8700"],
+      "udiDIs": ["15099590211615"],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "250106D",
+            "250203C",
+            "250203D",
+            "250303C",
+            "250331C",
+            "250428C",
+            "250526C"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": [],
+      "distributionDates": [],
+      "restrictions": []
+    }
+  },
+  {
+    "number": "Z-2513-2025",
+    "split": "final",
+    "expected": {
+      "models": ["DNE-9000-UJ"],
+      "udiDIs": ["00810028397101"],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "001927",
+            "002274",
+            "002301",
+            "002309",
+            "002314",
+            "002322",
+            "002535",
+            "009389",
+            "090921",
+            "32422",
+            "5432",
+            "5875",
+            "61120",
+            "90921"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": [],
+      "distributionDates": [],
+      "restrictions": []
+    }
+  },
+  {
+    "number": "Z-2179-2025",
+    "split": "final",
+    "expected": {
+      "models": ["8100"],
+      "udiDIs": [
+        "10885403222054",
+        "10885403517723",
+        "10885403810015",
+        "10885403810039",
+        "10885403810046"
+      ],
+      "lots": [],
+      "serials": [],
+      "allUnits": true,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": [],
+      "distributionDates": [],
+      "restrictions": []
+    },
+    "note": "Product description identifies the Guardrails Suite MX software cohort."
+  },
+  {
+    "number": "Z-2276-2025",
+    "split": "final",
+    "expected": {
+      "models": ["1113090"],
+      "udiDIs": ["05030267153961", "05030267050680"],
+      "lots": [
+        {
+          "kind": "list",
+          "values": ["32420657"]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": [],
+      "distributionDates": [],
+      "restrictions": []
+    }
+  },
+  {
+    "number": "Z-2193-2025",
+    "split": "final",
+    "expected": {
+      "models": ["701033599"],
+      "udiDIs": ["04037691257860"],
+      "lots": [],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "partial",
+      "manufactureDates": [],
+      "expiryDates": [],
+      "distributionDates": [],
+      "restrictions": []
+    },
+    "note": "No unit cohort is explicit."
+  },
+  {
+    "number": "Z-2078-2025",
+    "split": "final",
+    "expected": {
+      "models": ["335775"],
+      "udiDIs": ["00382903357758"],
+      "lots": [
+        {
+          "kind": "list",
+          "values": ["85612", "85613"]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": [],
+      "distributionDates": [],
+      "restrictions": []
+    }
+  },
+  {
+    "number": "Z-2619-2025",
+    "split": "final",
+    "expected": {
+      "models": ["912080"],
+      "udiDIs": ["00880304520950"],
+      "lots": [
+        {
+          "kind": "list",
+          "values": ["0002713620"]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": [],
+      "distributionDates": [],
+      "restrictions": []
+    }
+  },
+  {
+    "number": "Z-2515-2025",
+    "split": "final",
+    "expected": {
+      "models": ["26211"],
+      "udiDIs": ["03610520005552"],
+      "lots": [
+        {
+          "kind": "list",
+          "values": ["4L0054"]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": [],
+      "distributionDates": [],
+      "restrictions": []
+    }
+  },
+  {
+    "number": "Z-2167-2025",
+    "split": "final",
+    "expected": {
+      "models": ["260128"],
+      "udiDIs": ["07630002802963"],
+      "lots": [
+        {
+          "kind": "list",
+          "values": ["199675", "199676"]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": [],
+      "distributionDates": [],
+      "restrictions": []
+    }
+  },
+  {
+    "number": "Z-2520-2025",
+    "split": "final",
+    "expected": {
+      "models": ["88041-12", "77165-06"],
+      "udiDIs": ["30680651880414", "30680651771651"],
+      "lots": [
+        {
+          "kind": "list",
+          "values": ["AC2424601B9", "AC2424902B"]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": [
+        {
+          "from": "2029-09-02",
+          "to": "2029-09-02"
+        },
+        {
+          "from": "2029-09-05",
+          "to": "2029-09-05"
+        }
+      ],
+      "distributionDates": [],
+      "restrictions": []
+    },
+    "note": "Lot AC2424601B in the description disagrees with AC2424601B9 in the code table. The reference uses the code table."
+  },
+  {
+    "number": "Z-0016-2026",
+    "split": "final",
+    "expected": {
+      "models": ["88-5"],
+      "udiDIs": ["07340153700109", "07340153700116"],
+      "lots": [],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": [],
+      "distributionDates": [],
+      "restrictions": [
+        {
+          "kind": "inventory-identifier"
+        }
+      ]
+    },
+    "note": "Scope is restricted to electrical heating and software GD 14080 Rev A."
+  },
+  {
+    "number": "Z-2552-2025",
+    "split": "final",
+    "expected": {
+      "models": ["01-190M"],
+      "udiDIs": ["00850487007104"],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "G00024",
+            "K04024",
+            "M11024",
+            "M12024",
+            "D01025",
+            "E04025",
+            "F04025"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": [],
+      "distributionDates": [],
+      "restrictions": []
+    }
+  },
+  {
+    "number": "Z-2148-2025",
+    "split": "final",
+    "expected": {
+      "models": ["952-28-42F"],
+      "udiDIs": ["00190446673200"],
+      "lots": [
+        {
+          "kind": "list",
+          "values": ["2225A1124"]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": [],
+      "distributionDates": [],
+      "restrictions": []
+    }
+  },
+  {
+    "number": "Z-2542-2025",
+    "split": "final",
+    "expected": {
+      "models": ["11097543"],
+      "udiDIs": ["00630414279206"],
+      "lots": [],
+      "serials": [],
+      "allUnits": true,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": [],
+      "distributionDates": [],
+      "restrictions": []
+    },
+    "note": "UCFP is a test code, not a model number."
+  },
+  {
+    "number": "Z-2117-2025",
+    "split": "final",
+    "expected": {
+      "models": ["DIOX-602"],
+      "udiDIs": ["08800021800014"],
+      "lots": [],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "partial",
+      "manufactureDates": [],
+      "expiryDates": [],
+      "distributionDates": [],
+      "restrictions": []
+    },
+    "note": "No unit cohort is explicit."
+  },
+  {
+    "number": "Z-2551-2025",
+    "split": "final",
+    "expected": {
+      "models": ["SPRPM8000"],
+      "udiDIs": [],
+      "lots": [
+        {
+          "kind": "list",
+          "values": ["108159110"]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": [],
+      "distributionDates": [],
+      "restrictions": []
+    }
+  },
+  {
+    "number": "Z-2519-2025",
+    "split": "final",
+    "expected": {
+      "models": ["900-00218", "840-00204", "810-00210"],
+      "udiDIs": ["00860008537812", "00860003252512"],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "43930",
+            "43931",
+            "43932",
+            "43933",
+            "42756",
+            "44349",
+            "44349-01",
+            "44349-02",
+            "44349-03",
+            "44349-04"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "partial",
+      "manufactureDates": [],
+      "expiryDates": [],
+      "distributionDates": [],
+      "restrictions": []
+    },
+    "note": "Three package component model numbers are given with spaced digits. Reference transcribes the identifier digits as written, then validates and pads.; Source DI fails its GS1 check digit: 086000325205"
+  },
+  {
+    "number": "Z-2138-2025",
+    "split": "final",
+    "expected": {
+      "models": ["021911"],
+      "udiDIs": [],
+      "lots": [],
+      "serials": [
+        {
+          "kind": "list",
+          "values": [
+            "021918100008-M",
+            "021918100014-M",
+            "021918100015-M",
+            "021918100017-M",
+            "021918100019-M",
+            "021918100020-M",
+            "021918100021-M",
+            "021918100025-M",
+            "021918100026-M",
+            "021918100028-M",
+            "021918100032-M",
+            "021918100034-M",
+            "021918100036-M",
+            "021918100039-M",
+            "021918100040-M",
+            "021918100041-M",
+            "021918100044-M",
+            "021918100046-M",
+            "021918100047-M",
+            "021918100048-M",
+            "021918100049-M",
+            "021918100050-M",
+            "021918100051-M",
+            "021918100052-M",
+            "021918100054-M",
+            "021918100055-M"
+          ]
+        }
+      ],
+      "allUnits": false,
+      "confidence": "partial",
+      "manufactureDates": [],
+      "expiryDates": [],
+      "distributionDates": [],
+      "restrictions": []
+    },
+    "note": "The raw alphanumeric identifier has no validated DI format."
+  },
+  {
+    "number": "Z-2459-2025",
+    "split": "final",
+    "expected": {
+      "models": ["PRSPS00018"],
+      "udiDIs": ["05407008320102"],
+      "lots": [],
+      "serials": [
+        {
+          "kind": "range",
+          "from": "1000",
+          "to": "2647"
+        }
+      ],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": [],
+      "distributionDates": [],
+      "restrictions": []
+    }
+  },
+  {
+    "number": "Z-2155-2025",
+    "split": "final",
+    "expected": {
+      "models": ["DYNDH1462B", "DYNDH1622C", "DYNDH1866"],
+      "udiDIs": [
+        "10195327662462",
+        "40195327662463",
+        "10195327509873",
+        "40195327509874",
+        "10195327400958",
+        "40195327400959"
+      ],
+      "lots": [
+        {
+          "kind": "list",
+          "values": ["24EBU164", "24FBD281", "24FBK195", "24EBU004", "24EBT285"]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": [],
+      "distributionDates": [],
+      "restrictions": []
+    },
+    "note": "Each kit has its own DIs and lot set."
+  },
+  {
+    "number": "Z-2621-2025",
+    "split": "final",
+    "expected": {
+      "models": [],
+      "udiDIs": ["00389152470641"],
+      "lots": [],
+      "serials": [
+        {
+          "kind": "list",
+          "values": [
+            "1163923",
+            "1164430",
+            "1167131",
+            "1299238",
+            "1300180",
+            "1329242",
+            "1381313",
+            "1381315",
+            "1381537",
+            "1381570",
+            "1391808",
+            "1391892",
+            "1392863",
+            "1392953",
+            "1393040",
+            "90615975",
+            "90754587",
+            "901144584"
+          ]
+        }
+      ],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": [],
+      "distributionDates": [],
+      "restrictions": []
+    },
+    "note": "Android app 2.9.1. Individual serials are linked to a distinct phone model and OS identifiers."
+  },
+  {
+    "number": "Z-2490-2025",
+    "split": "final",
+    "expected": {
+      "models": [],
+      "udiDIs": ["07350002010310", "07350002010471"],
+      "lots": [],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "partial",
+      "manufactureDates": [],
+      "expiryDates": [
+        {
+          "from": "2027-02-01",
+          "to": "2027-02-01"
+        }
+      ],
+      "distributionDates": [],
+      "restrictions": []
+    },
+    "note": "Valid GTIN prefixes can be transcribed. Eight extra digits are printed after each DI without an application identifier or other separator. The notice lists separate software versions."
+  },
+  {
+    "number": "Z-2535-2025",
+    "split": "final",
+    "expected": {
+      "models": ["M0062101180", "M0062101600"],
+      "udiDIs": ["08714729077589", "08714729834540"],
+      "lots": [
+        {
+          "kind": "list",
+          "values": [
+            "35275630",
+            "35603649",
+            "35618255",
+            "35644223",
+            "35768091",
+            "35268077",
+            "35294478",
+            "35547681",
+            "35576896",
+            "35627459"
+          ]
+        }
+      ],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": [],
+      "distributionDates": [],
+      "restrictions": []
+    }
+  },
+  {
+    "number": "Z-2483-2025",
+    "split": "final",
+    "expected": {
+      "models": ["24355", "24370"],
+      "udiDIs": [],
+      "lots": [],
+      "serials": [],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [
+        {
+          "from": "2022-04-01",
+          "to": ""
+        }
+      ],
+      "expiryDates": [],
+      "distributionDates": [],
+      "restrictions": []
+    },
+    "note": "All lots after March 2022. Month precision is interpreted as after the end of March."
+  },
+  {
+    "number": "Z-2114-2025",
+    "split": "final",
+    "expected": {
+      "models": ["X02"],
+      "udiDIs": ["00868096000300"],
+      "lots": [
+        {
+          "kind": "list",
+          "values": ["P-10114-13", "P-10114-12"]
+        }
+      ],
+      "serials": [
+        {
+          "kind": "list",
+          "values": [
+            "PA7D50NGF4020311G",
+            "PA7D50NGF4020191G",
+            "PA7D40NGEA080237G"
+          ]
+        }
+      ],
+      "allUnits": false,
+      "confidence": "full",
+      "manufactureDates": [],
+      "expiryDates": [],
+      "distributionDates": [],
+      "restrictions": []
+    },
+    "note": "The lot in each parenthesis belongs only to its adjoining serial."
+  }
+]
