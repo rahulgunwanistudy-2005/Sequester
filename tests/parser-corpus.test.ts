@@ -476,4 +476,59 @@ describe("scope safeguards", () => {
       unread: [{ start: 20, end: 24 }],
     });
   });
+
+  it("reads packaging notes on DI labels without inventing a model", () => {
+    const spec = read(
+      "Model Number: 8008000. UDI-DI (Case): 05030267166497. UDI-DI (Single Unit): 5030267150649. Lot Numbers: 1240555, 1240793.",
+    );
+    expect(spec.confidence).toBe("full");
+    expect(spec.models).toEqual(["8008000"]);
+    expect(spec.udiDIs.map(({ gtin }) => gtin)).toEqual([
+      "05030267166497",
+      "05030267150649",
+    ]);
+  });
+
+  it("keeps grouped serials with the model that lists them", () => {
+    const spec = read(
+      "Model Number (Serial Numbers): KC-50090(580854, 582278), KC-50117(552924).",
+    );
+    expect(spec.confidence).toBe("full");
+    const match = (model: string, serial: string) =>
+      prepareMatch(spec, source).match({ ...device, model, serial })?.tier;
+    expect(match("KC-50090", "582278")).toBe("exact");
+    expect(match("KC-50117", "582278")).toBe("excluded");
+  });
+
+  it("requires a serial and its paired lot from the same entry", () => {
+    const spec = read(
+      "Model No X02. Serial Numbers: PA7D311G (Lot P-13), PA7D237G (Lot P-12)",
+    );
+    const match = (serial: string, lot: string) =>
+      prepareMatch(spec, source).match({ ...device, model: "X02", serial, lot })
+        ?.tier;
+    expect(match("PA7D311G", "P-13")).toBe("exact");
+    expect(match("PA7D311G", "P-12")).not.toBe("exact");
+  });
+
+  it("reads common label variants and leaves mixed ranges for review", () => {
+    expect(
+      read(
+        "Catalog Number: 543; Primary-DI 04046963594947; Lot 37041185; Exp 19MAR2030;",
+      ),
+    ).toMatchObject({
+      confidence: "full",
+      lots: [{ kind: "list", values: ["37041185"] }],
+    });
+    expect(
+      read("Model Number: 386594 Batch/Lot Number: 4L0054").confidence,
+    ).toBe("full");
+    const mixed = read(
+      "Model Number: 160021 Affected SN range: 13636 till 13950 and 13966 till 14753 13797",
+    );
+    expect(mixed.serials).toEqual([
+      { kind: "range", from: "13636", to: "13950" },
+    ]);
+    expect(mixed.confidence).toBe("partial");
+  });
 });

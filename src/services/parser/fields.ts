@@ -15,7 +15,7 @@ const model =
   "(?:model(?:\\s*/\\s*(?:catalog|item|build|part|product|REF))?|(?:catalog(?:ue)?|product)\\s*/\\s*model|catalog(?:ue)?|part|material|product|item|kit|package(?:\\s+part)?|pack)";
 const number = "(?:numbers?|nos?\\.?|#|p/?n\\b)";
 const di =
-  "(?:(?:UDI\\s*[-/]?\\s*(?:DI|GTIN)|UD-DI|UID[-/]DI|UDI|GTIN(?:-14|/DI)?|DI(?=\\s*:))\\b(?:\\s*(?:codes?|numbers?|nos?\\.))?|\\(01\\))";
+  "(?:(?:Unique Device Identifiers?(?:\\s*\\(UDI(?:-DI)?\\))?|Primary[- ]DI|UDI\\s*[-/]?\\s*(?:DIs?|GTIN)|UD-DI|UID[-/]DI|UDI|GTIN(?:-14|/DI)?|DI(?=\\s*:))(?![\\w])(?:\\s*(?:codes?|numbers?|nos?\\.))?(?:\\s*\\((?:s|case|each|box|carton|pack(?:age)?|(?:single )?unit)\\)(?=\\s*:))?|\\(01\\))";
 const grammar: [FieldRole, RegExp][] = [
   ["restriction", conditionalAll],
   ["restriction", /\b(?:IFU|Cord Revision|Labeling Revision)\s*:\s*/gi],
@@ -62,11 +62,11 @@ const grammar: [FieldRole, RegExp][] = [
   ],
   [
     "lot",
-    /\bPackaging\s+Batches?\s*:\s*|\b(?:kit\s+)?(?:lot|batch)(?:\s*\/\s*batch)?\s*(?:co(?:c)?des?|numbers?|nos?\.?|#)(?:\s+affected)?\s*[:#=.]?\s*|\b(?:kit\s+)?(?:lots?|batch(?:es)?)\s*[:#=]\s*|\b(?:kit\s+)?(?:lots?|batch(?:es)?)\s+(?=(?=[A-Z0-9._+-]{1,96}\b)(?:[A-Z0-9._+-]{0,95}\d|[A-Z]{2,8}(?=[\s,;.]+|$)))|\(10\)/gi,
+    /\bPackaging\s+Batches?\s*:\s*|\b(?:kit\s+)?(?:lot|batch)(?:\s*\/\s*(?:batch|lot))?\s*(?:co(?:c)?des?|numbers?|nos?\.?|#)(?:\s+affected)?\s*[:#=.]?\s*|\b(?:kit\s+)?(?:lots?|batch(?:es)?)\s*[:#=]\s*|\b(?:kit\s+)?(?:lots?|batch(?:es)?)\s+(?=(?=[A-Z0-9._+-]{1,96}\b)(?:[A-Z0-9._+-]{0,95}\d|[A-Z]{2,8}(?=[\s,;.]+|$)))|\(10\)/gi,
   ],
   [
     "serial",
-    /\b(?:kit\s+)?serial\s*(?:numbers?|nos?\.?|#)\s*[:#=.]?\s*|\b(?:serials?|system IDs?)\s*[:#=]\s*|\bS\/?N(?:s)?\s*[:#=]\s*|\(21\)/gi,
+    /\b(?:kit\s+)?serial\s*(?:numbers?|nos?\.?|#)\s*[:#=.]?\s*|\b(?:serials?|system IDs?)\s*[:#=]\s*|\b(?:affected\s+)?(?:S\/?N|serial(?: number)?)\s+ranges?\s*[:#=]\s*|\bS\/?N(?:s)?\s*[:#=]\s*|\(21\)/gi,
   ],
   [
     "manufacture",
@@ -74,7 +74,7 @@ const grammar: [FieldRole, RegExp][] = [
   ],
   [
     "expiry",
-    /\b(?:expir(?:ation|y)\s*(?:dates?\s*[:#=-]?|[:#=]\s*)|expires?\b\s*[:#=-]?|exp(?:\.\s*[:#=-]?|\s*[:#=])\s*)|\(17\)/gi,
+    /\b(?:expir(?:ation|y)\s*(?:dates?\s*[:#=-]?|[:#=]\s*)|expires?\b\s*[:#=-]?|exp(?:\.\s*[:#=-]?|\s*[:#=]|\s+(?=\d))\s*)|\(17\)/gi,
   ],
   [
     "distribution",
@@ -192,7 +192,10 @@ export function fields(
       const start = match.index + match[0].indexOf(match[1]!);
       const offset = start + match[1]!.lastIndexOf(code);
       // A bare token can open a new row only when it is a distinct catalogue-shaped value.
-      const before = text.slice(Math.max(0, start - 34), start);
+      // A preceding packaging note such as `UDI-DI (Case):` still belongs to that label.
+      const before = text
+        .slice(Math.max(0, start - 60), start)
+        .replace(/\s*\([^()]{1,24}\)(?=\s*[:#=.]?\s*$)/, "");
       if (
         /\b(?:UDI(?:[-/]DI)?|GTIN|SKU|UPN|REF|NO|NUMBER|CODE|LOT|SERIAL)\s*[:#=.]?\s*$/i.test(
           before,

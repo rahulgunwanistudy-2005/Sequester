@@ -22,7 +22,7 @@ import {
 import { modelKey, readSequentialSerial } from "./identifiers";
 import { diRead, listRead, modelRead, type Part } from "./values";
 
-export const parserVersion = 4;
+export const parserVersion = 5;
 type Notice = Pick<Recall, "product" | "code" | "moreCode">;
 type Add = (start: number, end: number, role: SpanRole, label: string) => void;
 const shellWords =
@@ -560,6 +560,8 @@ function scan(
   if (!product) {
     const allDiRows = readAllDiRows(text, emit);
     if (allDiRows) return allDiRows;
+    const grouped = readGroupedModels(text, emit);
+    if (grouped) return grouped;
   }
   const tokens = fields(text, product, description);
 
@@ -677,7 +679,7 @@ function scan(
       field.role === "all" &&
       next &&
       ["manufacture", "expiry", "distribution"].includes(next.role) &&
-      !trimField(raw).value
+      /^(?:with an?)?$/i.test(trimField(raw).value)
     )
       continue;
     if (
@@ -695,6 +697,14 @@ function scan(
     }
     if (field.role === "lot" && /\([^()]*\d+\/\d+\/\d+[^()]*\)/.test(raw)) {
       const pairs = lotPairs(current, raw, field.end, emit);
+      if (pairs) {
+        scopes.push(...pairs);
+        current = blank();
+        continue;
+      }
+    }
+    if (field.role === "serial" && !product) {
+      const pairs = readSerialLots(current, raw, field.end, emit);
       if (pairs) {
         scopes.push(...pairs);
         current = blank();
@@ -739,6 +749,51 @@ function scan(
     for (const scope of scopes) scope.allUnits = true;
   }
   return scopes;
+}
+
+// `Model Number (Serial Numbers): A1(100, 101), B2(200)` keeps each list with its model.
+function readGroupedModels(text: string, emit: Add): RecallScope[] | undefined {
+  const head =
+    /^\s*(?:Model|Catalogue?|REF|Part|Product|Item)(?:\s+(?:Numbers?|Nos?\.?|#))?\s*\(\s*(Serial|Lot)(?:\s+(?:Numbers?|Nos?\.?|#))?\s*\)\s*:\s*/i.exec(
+      text,
+    );
+  if (!head) return;
+  const start = head[0].length;
+  const raw = text.slice(start);
+  const rows = [
+    ...raw.matchAll(/\s*([A-Z0-9][\w.+-]{1,63})\s*\(([^()]+)\)[\s,;.]*/dgiy),
+  ];
+  const last = rows.at(-1);
+  if (!last || last.index + last[0].length !== raw.length) return;
+  const role = /^serial/i.test(head[1]!) ? "serial" : "lot";
+  return rows.map((row) => {
+    const scope = blank();
+    readTableCell(scope, "model", row, 1, start, emit);
+    readTableCell(scope, role, row, 2, start, emit);
+    return scope;
+  });
+}
+
+// `SN1 (Lot A), SN2 (Lot B)` requires both identifiers from the same pair.
+function readSerialLots(
+  scope: RecallScope,
+  raw: string,
+  offset: number,
+  emit: Add,
+): RecallScope[] | undefined {
+  const pairs = [
+    ...raw.matchAll(
+      /\s*([A-Z0-9][\w.+-]{2,63})\s*\(\s*Lot\s*(?:(?:Number|No\.?|#)\s*)?:?\s*([A-Z0-9][\w.+-]{1,63})\s*\)[\s,;.]*/dgiy,
+    ),
+  ];
+  const last = pairs.at(-1);
+  if (!last || last.index + last[0].length !== raw.length) return;
+  return pairs.map((pair) => {
+    const clause: RecallScope = { ...scope, serials: [], lots: [] };
+    readTableCell(clause, "serial", pair, 1, offset, emit);
+    readTableCell(clause, "lot", pair, 2, offset, emit);
+    return clause;
+  });
 }
 
 function readSerialVersions(

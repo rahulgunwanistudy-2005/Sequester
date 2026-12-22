@@ -22,7 +22,7 @@ const dateShape =
 const prose =
   /^(?:ALL|AND|NO|NONE|TBD|TEST|NA|N\/A|LOT|BATCH|KIT|PACK|REF|SKU|UPN|UDI|GTIN|MODEL|CODE|SERIAL|THRU|THROUGH|TO|UNITS|CURRENT|LABELED|AFFECTED)$/i;
 const rangeOperator =
-  /\b(?:to|thru|through|starting|beginning|ending|between)\b|[–—]|\s-\s/i;
+  /\b(?:to|thru|through|till|starting|beginning|ending|between)\b|[–—]|\s-\s/i;
 
 function parts(text: string, separators: RegExp) {
   const result: Part[] = [];
@@ -136,7 +136,9 @@ export function modelRead(
     if (
       !code ||
       prose.test(code) ||
-      (!name && !/\d/.test(code) && !/^[A-Z]{3,12}$/.test(value))
+      (!name &&
+        !/\d/.test(code) &&
+        !/^(?:[A-Z]{3,12}|[A-Z]{2,12}(?:-[A-Z]{2,12}){1,3})$/.test(value))
     ) {
       unread.push(part);
       continue;

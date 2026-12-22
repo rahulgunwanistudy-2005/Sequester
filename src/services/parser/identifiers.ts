@@ -49,7 +49,7 @@ export function rangeContains(
 
 const identifier = "[A-Z\\d][A-Z\\d._-]{0,95}";
 const range = new RegExp(
-  `^(${identifier}?)\\s*(?:\\s(?:through|thru|to)\\s|[–—]|\\s+-\\s+|(?<=\\d)-(?=\\d))\\s*(${identifier})$`,
+  `^(${identifier}?)\\s*(?:\\s(?:through|thru|till|to)\\s|[–—]|\\s+-\\s+|(?<=\\d)-(?=\\d))\\s*(${identifier})$`,
   "i",
 );
 const edge = new RegExp(

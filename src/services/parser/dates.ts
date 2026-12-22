@@ -19,7 +19,7 @@ const monthNames =
 const year = "(?:19|20|21)\\d{2}";
 const part = `(?:${year}[-/]\\d{1,2}[-/]\\d{1,2}|\\d{1,2}/\\d{1,2}/(?:${year}|\\d{2})|\\d{1,2}[ -]?${monthNames}[ -]?${year}|${monthNames}\\s+(?:\\d{1,2},?\\s+)?${year}|\\d{1,2}/${year})`;
 const interval = new RegExp(
-  `^(?:from\\s+|between\\s+)?(${part})\\s*,?\\s*(?:through|thru|to|and|[–—-])\\s*(${part})(?![\\d/])`,
+  `^(?:from\\s+|between\\s+(?:the\\s+dates?\\s+of\\s+)?)?(${part})\\s*,?\\s*(?:through|thru|to|and|[–—-])\\s*(${part})(?![\\d/])`,
   "i",
 );
 const single = new RegExp(`^(${part})(?![\\d/])`, "i");
