@@ -16,6 +16,14 @@ export type Result<T> =
   | { ok: false; code: ErrorCode | "internal"; message: string };
 export const ok = <T>(value: T): Result<T> => ({ ok: true, value });
 
+/** Short diagnostic for app logs. Never returned to the browser. */
+export function describe(error: unknown) {
+  if (!(error instanceof Error)) return "unknown";
+  const cause =
+    error.cause instanceof Error ? " <- " + error.cause.message : "";
+  return (error.name + ": " + error.message + cause).slice(0, 500);
+}
+
 export function fromError(
   error: unknown,
 ): Extract<Result<never>, { ok: false }> {

@@ -26,7 +26,7 @@ export async function audited<T>(intent: Intent<T>): Promise<T> {
     return recovered;
   }
   if (
-    existing &&
+    existing?.status === "pending" &&
     intent.create &&
     Date.now() - Date.parse(existing.at) < 120_000
   ) {
@@ -37,7 +37,7 @@ export async function audited<T>(intent: Intent<T>): Promise<T> {
   }
   await write(
     `INSERT INTO audit (id,at,actor,action,target,before_json,after_json,status) VALUES (?,?,?,?,?,?,?,'pending')
-     ON DUPLICATE KEY UPDATE at=VALUES(at),before_json=VALUES(before_json),after_json=VALUES(after_json)`,
+     ON DUPLICATE KEY UPDATE at=VALUES(at),status=VALUES(status),before_json=VALUES(before_json),after_json=VALUES(after_json)`,
     intent.id,
     stamp(),
     intent.actor,
@@ -46,7 +46,18 @@ export async function audited<T>(intent: Intent<T>): Promise<T> {
     JSON.stringify(intent.before ?? null),
     JSON.stringify(intent.after ?? null),
   );
-  const result = recovered !== undefined ? recovered : await intent.apply();
+  let result: T;
+  try {
+    result = recovered !== undefined ? recovered : await intent.apply();
+  } catch (error) {
+    // A definite refusal wrote nothing, so a retry does not need to wait.
+    if (
+      error instanceof DomainError &&
+      ["input", "permission", "missing", "rate-limit"].includes(error.code)
+    )
+      await write("UPDATE audit SET status='rejected' WHERE id=?", intent.id);
+    throw error;
+  }
   await finish(intent.id, result);
   return result;
 }

@@ -41,11 +41,21 @@ export async function jira<T>(
       init,
     );
   }
+  if (!response.ok)
+    console.warn(
+      JSON.stringify({
+        status: response.status,
+        method: init.method,
+        path: path.split("?")[0]?.replace(/[a-f0-9-]{32,36}/i, ":workspace"),
+        detail: (await response.text()).slice(0, 300),
+      }),
+    );
   if (response.status === 401 || response.status === 403)
     throw new DomainError(
       "permission",
-      (options.assets ? "Assets" : "Jira") +
-        " denied access. Check site and app permissions.",
+      options.assets
+        ? "Assets denied access. In the SEQ schema, open Schema configuration → Roles and add Sequester to the Users role."
+        : "Jira denied access. Check site and app permissions.",
     );
   if (response.status === 404)
     throw new DomainError(
@@ -60,7 +70,7 @@ export async function jira<T>(
     );
   if (!response.ok)
     throw new DomainError(
-      "upstream",
+      response.status === 400 ? "input" : "upstream",
       (options.assets ? "Assets" : "Jira") +
         " rejected a request (HTTP " +
         response.status +
@@ -69,12 +79,21 @@ export async function jira<T>(
   const parsed = schema.safeParse(
     response.status === 204 ? undefined : await response.json(),
   );
-  if (!parsed.success)
+  if (!parsed.success) {
+    console.warn(
+      JSON.stringify({
+        path: path.split("?")[0]?.replace(/[a-f0-9-]{32,36}/i, ":workspace"),
+        issues: parsed.error.issues
+          .slice(0, 3)
+          .map(({ path, message }) => path.join(".") + " " + message),
+      }),
+    );
     throw new DomainError(
       "upstream",
       (options.assets ? "Assets" : "Jira") +
         " returned an unexpected response.",
     );
+  }
   return parsed.data;
 }
 
