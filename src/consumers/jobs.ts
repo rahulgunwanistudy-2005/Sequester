@@ -13,7 +13,6 @@ export const jobSchema = z.discriminatedUnion("type", [
     skip: z.number().int().nonnegative().optional(),
   }),
   z.object({ type: z.literal("sync") }),
-  z.object({ type: z.literal("init"), actor }),
   z.object({ type: z.literal("seed"), actor }),
   z.object({ type: z.literal("reset"), actor }),
   z.object({ type: z.literal("match"), number: recallNumber }),

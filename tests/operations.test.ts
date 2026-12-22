@@ -7,7 +7,6 @@ const fake = vi.hoisted(() => ({
   sync: vi.fn(),
   seed: vi.fn(),
   reset: vi.fn(),
-  init: vi.fn(),
   match: vi.fn(),
   prepare: vi.fn(),
   open: vi.fn(),
@@ -22,7 +21,8 @@ const fake = vi.hoisted(() => ({
     { at: string; status: string; result_json?: string }
   >(),
 }));
-vi.mock("../src/db/sql", () => ({
+vi.mock("../src/db/sql", async (importOriginal) => ({
+  chunks: (await importOriginal<typeof import("../src/db/sql")>()).chunks,
   migrate: async () => undefined,
   setting: async (key: string) => fake.state.get(key),
   saveSetting: async (key: string, value: unknown) => {
@@ -61,7 +61,6 @@ vi.mock("../src/services/assets/demo", () => ({
   resetDemo: fake.reset,
 }));
 vi.mock("../src/services/assets/inventory", () => ({ syncDevices: fake.sync }));
-vi.mock("../src/services/assets/schema", () => ({ bootstrap: fake.init }));
 vi.mock("../src/services/campaign/service", () => ({
   prepareCampaign: fake.prepare,
   applyCampaign: fake.open,
@@ -97,7 +96,6 @@ describe("operation replay", () => {
   const cases: [Job, typeof fake.sync][] = [
     [{ type: "poll", force: true }, fake.cache],
     [{ type: "sync" }, fake.sync],
-    [{ type: "init", actor }, fake.init],
     [{ type: "seed", actor }, fake.seed],
     [{ type: "reset", actor }, fake.reset],
     [{ type: "match", number }, fake.match],
@@ -115,8 +113,8 @@ describe("operation replay", () => {
         jobId: "job",
         eventId: "event",
       } as AsyncEvent;
-      await handler(event);
-      await handler(event);
+      await expect(handler(event)).resolves.toBe(true);
+      await expect(handler(event)).resolves.toBe(true);
       expect(effect).toHaveBeenCalledTimes(1);
     },
   );

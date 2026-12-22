@@ -4,11 +4,10 @@ import {
   InvocationErrorCode,
 } from "@forge/events";
 import { publishGlobal } from "@forge/realtime";
-import { migrate, rows, saveSetting, setting, stamp } from "../db/sql";
-import { DomainError, fromError } from "../shared/errors";
+import { chunks, migrate, rows, saveSetting, setting, stamp } from "../db/sql";
+import { describe, DomainError, fromError } from "../shared/errors";
 import { seedDemo, resetDemo } from "../services/assets/demo";
 import { syncDevices } from "../services/assets/inventory";
-import { bootstrap } from "../services/assets/schema";
 import {
   applyCampaign,
   finishCampaign,
@@ -46,6 +45,11 @@ async function allConnections() {
     await enqueue({ type: "graph", id: connection_id });
 }
 
+// Notices share no rows, so a small group can run at the same time.
+async function each<T>(items: T[], run: (item: T) => Promise<unknown>) {
+  for (const group of chunks(items, 8)) await Promise.all(group.map(run));
+}
+
 async function poll(job: Extract<Job, { type: "poll" }>) {
   const cached = await setting<{ at: string }>("poll-last");
   if (
@@ -65,10 +69,10 @@ async function poll(job: Extract<Job, { type: "poll" }>) {
     skip,
     100,
   );
-  for (const { recall, raw } of page.records) {
+  await each(page.records, async ({ recall, raw }) => {
     await cacheRecall(recall, raw);
     await matchInventory(recall.number);
-  }
+  });
   if (skip + page.count < page.total && page.count > 0) {
     if (skip + page.count >= 25_000)
       throw new DomainError(
@@ -90,7 +94,7 @@ async function rematch(job: Extract<Job, { type: "rematch" }>) {
     job.before ?? "",
     daysAgo(90).replace(/^(\d{4})(\d\d)(\d\d)$/, "$1-$2-$3"),
   );
-  for (const { number } of list) await matchInventory(number);
+  await each(list, ({ number }) => matchInventory(number));
   if (list.length === 30) {
     await enqueue({ type: "rematch", before: list.at(-1)!.number });
     return "more";
@@ -104,9 +108,6 @@ async function work(job: Job) {
     case "sync":
       await syncDevices();
       await enqueue({ type: "rematch" });
-      return;
-    case "init":
-      await bootstrap(job.actor);
       return;
     case "seed": {
       const records = await seedDemo(job.actor);
@@ -146,12 +147,13 @@ async function work(job: Job) {
   }
 }
 
+// Forge measures the serialized result, so a handler must never return undefined.
 export async function handler(event: AsyncEvent) {
   await migrate();
   const job = jobSchema.parse(event.body);
   const key = jobKey(job);
   const prior = await setting<JobStatus>(key);
-  if (prior?.phase === "done" && prior.eventId === event.eventId) return;
+  if (prior?.phase === "done" && prior.eventId === event.eventId) return true;
   const status = (phase: JobStatus["phase"], message = "") =>
     saveSetting(key, { phase, at: stamp(), message, eventId: event.eventId });
   try {
@@ -166,7 +168,7 @@ export async function handler(event: AsyncEvent) {
         requestId: event.eventId,
         job: job.type,
         code: info.code,
-        detail: error instanceof Error ? error.name : "unknown",
+        detail: describe(error),
       }),
     );
     await status("error", info.message);
@@ -181,4 +183,5 @@ export async function handler(event: AsyncEvent) {
       });
     }
   }
+  return true;
 }

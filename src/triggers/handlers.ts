@@ -7,10 +7,12 @@ import { connectionChanged } from "../services/graph/sync";
 export async function hourly() {
   await migrate();
   await enqueue({ type: "poll" });
+  return true;
 }
 export async function nightly() {
   await migrate();
   if (await setting<AssetsConfig>("assets")) await enqueue({ type: "sync" });
+  return true;
 }
 const graphEvent = z.object({
   action: z.enum(["CREATED", "UPDATED", "DELETED"]),
