@@ -1,5 +1,5 @@
 app:
-  id: ari:cloud:ecosystem::app/00000000-0000-4000-8000-000000000000
+  id: ari:cloud:ecosystem::app/de563fda-0bca-4a89-9032-84ff1398befb
   runtime:
     name: nodejs22.x
 
