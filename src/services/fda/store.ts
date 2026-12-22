@@ -38,7 +38,7 @@ export async function cacheRecall(recall: Recall, raw: unknown) {
     recall.firm,
     recall.product,
     recall.code,
-    recall.moreCode,
+    "", // raw_json holds the continuation. Two copies can exceed the request limit.
     recall.reason,
     recall.reportDate,
     recall.initiatedDate,
@@ -86,7 +86,9 @@ export async function reading(number: string) {
   const serialized = JSON.stringify(spec);
   // Forge SQL caps a query at 1 MiB. Oversized specs are reconstructed from the public cache.
   const savedSpec =
-    Buffer.byteLength(serialized) <= 700_000 ? serialized : "null";
+    Buffer.byteLength(JSON.stringify(serialized)) <= 900_000
+      ? serialized
+      : "null";
   await write(
     `INSERT INTO recall_parse (number,parser_version,revision,spec_json,coverage,parsed_at) VALUES (?,?,?,?,?,?)
      ON DUPLICATE KEY UPDATE parser_version=VALUES(parser_version),revision=VALUES(revision),spec_json=VALUES(spec_json),coverage=VALUES(coverage),parsed_at=VALUES(parsed_at)`,
