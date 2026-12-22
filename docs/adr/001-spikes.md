@@ -1,14 +1,14 @@
 # 001 · Forge integration gates
 
-Status as of 22 December 2026. Sequester is registered and deployed to development. It is not installed on a site yet, so no hosted spike has run. [Hosted spike procedure](../../spikes/README.md).
+Status as of 23 December 2026. S1, S3 and S4 passed on a live site in the development environment. [Checks](../QA.md).
 
-| Spike      | Evidence available                                                                      | Implementation path pending site verification                                                                         |
-| ---------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| S1 Assets  | Atlassian documents the Forge route and the AQL POST. Site permissions remain untested. | Use an app-owned SEQ schema. Report permission failures in setup and use the Assets role screen if required.          |
-| S2 Graph   | Atlassian lists Document as indexed by Rovo Search and Chat.                            | Keep the connector in the manifest and test ingestion plus Search. Use Best Agents if end-to-end discovery fails.     |
-| S3 FDA     | Public API responds from the workstation. Forge fetch is untested.                      | Backend egress is declared for api.fda.gov and the hourly job retrieves bounded pages. Keep the cache on API failure. |
-| S4 Portal  | Portal request detail supports authenticated customers and a resolver.                  | Use the documented detail-panel fallback with a typed asset tag after submission.                                     |
-| S5 Install | There is no installation URL or second test site.                                       | Keep install verification open and run the clean-site checklist before using a submission link.                       |
+| Spike      | Result                                                                                                                                               | Decision                                                                             |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| S1 Assets  | Passed. The app cannot create a schema or gain a role on one by itself. A signed-in administrator can create it, then add the app to the Users role. | Setup creates the schema as the administrator and shows whether the role is granted. |
+| S2 Graph   | Connector is deployed. Ingestion and Rovo Search are not tested, because an organisation administrator must connect it.                              | Keep the connector in the manifest.                                                  |
+| S3 FDA     | Passed. Forge fetched and cached the current notices.                                                                                                | Hourly job with bounded pages. The cache is kept if the API fails.                   |
+| S4 Portal  | Passed. The request detail panel reported a device on hold.                                                                                          | Use the detail panel with a typed asset tag.                                         |
+| S5 Install | Not tested on a second site.                                                                                                                         | Check the sharing link on a clean site.                                              |
 
 Sources
 

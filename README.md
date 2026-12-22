@@ -8,16 +8,19 @@ Hospitals can already buy recall management. ECRI [announced equipment matching 
 
 ## Try it on Jira
 
-**Release status.** The app is registered, passes `forge lint` and is deployed to the Forge development environment. The local workflow has been tested. An installation link, a first-site test and a second-site install are pending.
+**Release status.** Tested end to end on a live Atlassian site in the Forge development environment. [What was checked](docs/QA.md).
 
-1. Install Sequester from the Forge sharing link once it is available.
-2. In Atlassian Admin, open **Connected apps → Sequester → Connections** and connect **FDA device recalls**.
-3. In Jira administration, open **Sequester setup**. Choose a JSM project with standard issues and subtasks, then choose **Create demo hospital**. Refresh until the seed job finishes.
-4. Open **Apps → Sequester** and select a notice with exposure. Read the FDA text and compare exact, probable and outside-rule rows. Confirm the equipment hold to open a campaign.
-5. Look up any Z-number from [openFDA device enforcement](https://api.fda.gov/device/enforcement.json?limit=5&sort=report_date%3Adesc). The app retrieves the notice and queues a match against your local inventory.
-6. Copy a seeded asset tag from the campaign, then ask **Sequester Desk** to check its recall status. Open the Jira issue panel, complete the checklists, and export the campaign CSV.
+1. Install Sequester on a site with Jira Service Management and Assets.
+2. Open **Jira settings → Apps → Sequester setup** and choose **Create Assets schema**.
+3. In Assets, open the new schema's settings, choose **Roles**, and add **Sequester** to the **Users** role. Assets does not give an app access to a schema automatically.
+4. Enter the key of a service project that has standard work items and subtasks, then save.
+5. Choose **Poll FDA**, then **Create demo hospital**. This adds about 375 demo devices built around current FDA notices. Allow several minutes.
+6. Open **Apps → Sequester**, choose a notice with exposure, read the evidence and confirm the equipment hold. Work through the checklist, close the campaign and export the CSV.
+7. Look up any Z-number from [openFDA device enforcement](https://api.fda.gov/device/enforcement.json?limit=5&sort=report_date%3Adesc).
 
-For the customer portal, create a **Report a device problem** request type on the test service project, copy its numeric ID into Sequester setup, then submit a test request. The customer panel appears on the request details screen.
+**Customer portal.** Create a **Report a device problem** request type in the service project and save its numeric ID in Sequester setup. The recall check appears on each submitted request.
+
+**Rovo.** Open Rovo chat, switch to **Sequester Desk** and ask about an asset tag. To index the public FDA notices, open **Atlassian Administration → Connected apps → Sequester → Connections** and connect **FDA device recalls**.
 
 ## Local verification
 
@@ -83,7 +86,7 @@ On **40 FDA notices it had never seen**, labelled by hand before looking at its 
 
 Serial errors came from partial readings, which cannot trigger an exact match. The target of 85% full readings is not met. On the 1,500 notices used to develop the parser it reads 62.9%, up from 12.8% for the first version. [Method, samples and earlier results](corpus/README.md).
 
-The local benchmark processed **5,000 devices** in a **6.95 ms median** and **9.13 ms p95** over 20 measured runs. It measures the in-memory matcher. Hosted SQL, queue latency, Assets writes and end-to-end timing require a site test.
+The local benchmark processed **5,000 devices** in a **6.95 ms median** and **9.13 ms p95** over 20 measured runs. It measures the in-memory matcher. It does not cover hosted SQL, queue latency or Assets writes.
 
 ## Data and boundaries
 

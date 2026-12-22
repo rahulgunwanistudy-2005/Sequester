@@ -9,17 +9,29 @@
 - [x] Chromium preview in light, dark and mobile layouts. Looked up a captured recall, applied a simulated hold, checked portal and issue surfaces, verified the close gate, exported CSV, and checked setup.
 - [x] Authenticated `forge lint` after registration.
 
-The local browser preview uses public notice fixtures instead of hosted Atlassian services. It verifies the controls and visual states. A hosted smoke test must exercise the actual Forge resolver, Assets, Jira, and Teamwork Graph.
+The local browser preview uses public notice fixtures instead of hosted Atlassian services. It verifies the controls and visual states.
 
-## Development site and second-site distribution
+## Live site, 23 December 2026
 
-1. Register the app under a new Sequester app ID, build, deploy to development and install into a test site with Jira, JSM Assets and Rovo.
-2. In setup, verify the JSM project and its issue/subtask types. Create the SEQ schema. Poll the FDA and capture the last-poll time. Confirm a seed run creates objects in all four SEQ object types, then retry the seed and compare object counts.
-3. Verify the recall register in light and dark themes. Look up a recent Z-number independently from openFDA. Inspect the Reading, an exact row, a probable row, and an excluded lot. Confirm a probable row and verify a subsequent evidence change invalidates the approval.
-4. Confirm the hold. Check native Assets **Recall status** and **Active recall**, and check the parent issue and subtasks in Jira. Open the issue panel as an authorised reviewer. Check progress in a second tab.
-5. As a logged-in portal customer, check the same tag from the configured request details screen. Check an unrecognized tag. Ask Sequester Desk for the same tag, then ask it to explain the match.
-6. Check that close is blocked before disposition. Record evidence, complete the checklist, close, verify native Jira transitions and Assets status, then open the CSV. Verify a second close attempt produces no duplicate writes.
-7. In Connected apps, connect the Graph module. Confirm accepted writes in setup and search for three public FDA notice IDs in Rovo Search. Disconnect and verify Graph cleanup.
-8. Create a Forge sharing link and repeat the path on a second clean site with a separate install. Capture register, Reading, campaign, issue, portal, setup, native Assets and Rovo screenshots with the visible verification result. Preserve the install link and demo notice/asset IDs for the submission.
+Run in the Forge development environment on a Jira Service Management site, using recall Z-0642-2027.
+
+- [x] Created the Assets schema with its four object types, and the demo hospital of 375 devices.
+- [x] Polled openFDA and listed current notices in the register.
+- [x] Opened a recall by typing its Z-number.
+- [x] Matched the notice: 3 exact, 2 probable, 1 outside the rules.
+- [x] Confirmed the hold. Assets showed **Recall status: Sequestered** and **Active recall: Z-0642-2027**.
+- [x] Jira had one parent work item and three department subtasks. The campaign panel opened inside the work item.
+- [x] The close gate stayed locked until all three devices were verified, one of them as not found and escalated.
+- [x] Closing the campaign moved all four Jira work items to Done.
+- [x] After closing, the customer portal still reported the escalated device as on hold.
+- [x] The audit CSV export started a download.
+
+Faults found on the live site and fixed: Assets reported no further results after 100 of 375 devices, Forge SQL refused bound page sizes, the Rovo agent read its user from the wrong context field, and the portal supplied no theme tokens.
+
+## Still to check
+
+- [ ] Confirm and dismiss a probable match on the live site.
+- [ ] Connect the Teamwork Graph connector and find an indexed notice in Rovo Search.
+- [ ] Install from a sharing link on a second, clean site.
 
 [Forge spike record](adr/001-spikes.md).
