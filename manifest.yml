@@ -188,6 +188,7 @@ permissions:
     - read:cmdb-attribute:jira
     - write:cmdb-attribute:jira
     - read:cmdb-icon:jira
+    - read:cmdb-config:jira
     - read:object:jira
     - write:object:jira
     - delete:object:jira

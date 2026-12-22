@@ -17,6 +17,7 @@ import {
 interface Admin {
   config: Setup;
   assets?: { workspaceId: string; schemaId: string };
+  assetsAccess: boolean;
   inventory?: InventoryPointer;
   poll?: { at: string };
   jobs: Record<string, JobStatus | undefined>;
@@ -150,6 +151,11 @@ export default function AdminPage() {
   ] as const;
   const run = (type: (typeof commands)[number][0]) =>
     void action.run(async () => {
+      if (type === "init") {
+        while (!(await request<{ done: boolean }>("createSchema")).done);
+        await state.refresh();
+        return;
+      }
       await request("adminJob", { type });
       setReset(false);
       setPending(type);
@@ -193,6 +199,14 @@ export default function AdminPage() {
                   </dd>
                 </div>
                 <div>
+                  <dt>Assets role</dt>
+                  <dd>
+                    <Flag kind={data.assetsAccess ? "success" : "warning"}>
+                      {data.assetsAccess ? "Granted" : "Grant in Assets"}
+                    </Flag>
+                  </dd>
+                </div>
+                <div>
                   <dt>JSM project</dt>
                   <dd>{data.config.project || "Choose a project"}</dd>
                 </div>
@@ -215,6 +229,13 @@ export default function AdminPage() {
                   <dd>{data.inventory?.count ?? "—"}</dd>
                 </div>
               </dl>
+              {data.assets && !data.assetsAccess && (
+                <Notice kind="warning">
+                  In Assets, open the SEQ schema, then Schema configuration →
+                  Roles. Add Sequester under Apps for the Users role, press
+                  Enter, and refresh this page.
+                </Notice>
+              )}
               {data.graph.map((graph, i) => (
                 <Notice key={i} kind={graph.error ? "warning" : "neutral"}>
                   {graph.error ||
@@ -241,7 +262,11 @@ export default function AdminPage() {
                         onClick={() =>
                           type === "reset" ? setReset(true) : run(type)
                         }
-                        isDisabled={action.busy || kind === "working"}
+                        isDisabled={
+                          action.busy ||
+                          kind === "working" ||
+                          (type === "seed" && !data.assetsAccess)
+                        }
                       >
                         {label}
                       </Button>

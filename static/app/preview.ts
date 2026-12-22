@@ -331,6 +331,7 @@ export function preview(name: string, input: Record<string, unknown>) {
       return {
         config,
         assets: { workspaceId: "preview", schemaId: "15" },
+        assetsAccess: true,
         inventory: pointer,
         poll: { at: now },
         jobs: {},
@@ -343,6 +344,8 @@ export function preview(name: string, input: Record<string, unknown>) {
       delete (config as Setup & { apiKey?: string }).apiKey;
       notify();
       return true;
+    case "createSchema":
+      return { done: true };
     case "adminJob":
       if (input.type === "reset") {
         session.campaigns = {};

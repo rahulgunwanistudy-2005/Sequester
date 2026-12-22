@@ -59,7 +59,7 @@ export async function findWorkspace() {
   return values[0].workspaceId;
 }
 
-export function assetsClient(workspaceId: string) {
+export function assetsClient(workspaceId: string, user = false) {
   const prefix =
     "/jsm/assets/workspace/" + workspace.parse(workspaceId) + "/v1";
   const call = <T>(
@@ -67,12 +67,12 @@ export function assetsClient(workspaceId: string) {
     schema: z.ZodType<T>,
     method?: string,
     body?: unknown,
-  ) => jira(prefix + path, schema, { assets: true, method, body });
+  ) => jira(prefix + path, schema, { assets: true, user, method, body });
   return {
     schemas: async () =>
       (
         await call(
-          "/objectschema/list",
+          "/objectschema/list?maxResults=100",
           z.object({ values: z.array(assetSchema) }),
         )
       ).values,
@@ -82,7 +82,16 @@ export function assetsClient(workspaceId: string) {
         objectSchemaKey: "SEQ",
         description: "Recall tracking for medical equipment",
       }),
-    icons: () => call("/icon/global", z.array(z.object({ id }))),
+    icons: () =>
+      call(
+        "/icon/global",
+        z.array(z.object({ id: z.coerce.string(), name: z.string() })),
+      ),
+    referenceTypes: () =>
+      call(
+        "/config/referencetype",
+        z.array(z.object({ id: z.coerce.string(), name: z.string() })),
+      ),
     types: (schemaId: string) =>
       call(
         "/objectschema/" + id.parse(schemaId) + "/objecttypes/flat",

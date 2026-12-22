@@ -61,7 +61,7 @@ function deviceReader(
     return {
       id: object.id,
       assetTag: d("Asset tag") || object.label,
-      model: m("Model/Catalog No."),
+      model: m("Model number"),
       serial: d("Serial"),
       lot: d("Lot"),
       mfgDate: date(d("Manufacture date")),

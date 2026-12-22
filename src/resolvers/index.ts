@@ -5,7 +5,7 @@ import { z } from "zod";
 import { enqueue, type Job } from "../consumers/jobs";
 import { type JobStatus } from "../consumers/handler";
 import { migrate, rows, saveSetting, setting } from "../db/sql";
-import { DomainError, fromError, ok } from "../shared/errors";
+import { describe, DomainError, fromError, ok } from "../shared/errors";
 import {
   campaignOpen,
   classification,
@@ -20,7 +20,11 @@ import {
   type InventoryPointer,
   inventoryPage,
 } from "../services/assets/inventory";
-import type { AssetsConfig } from "../services/assets/schema";
+import {
+  type AssetsConfig,
+  bootstrap,
+  hasAssetsAccess,
+} from "../services/assets/schema";
 import { requirePermissions } from "../services/atlassian";
 import { checkProject } from "../services/campaign/jira";
 import {
@@ -77,7 +81,7 @@ function define<T>(
           JSON.stringify({
             requestId,
             operation: name,
-            kind: error instanceof Error ? error.name : "unknown",
+            kind: describe(error),
           }),
         );
       return { ...result, requestId };
@@ -277,14 +281,16 @@ define(
 define("admin", empty, async (_, ctx) => {
   await admin(ctx);
   const jobs = await Promise.all(
-    ["poll", "sync", "seed", "init", "reset"].map(async (type) => [
+    ["poll", "sync", "seed", "reset"].map(async (type) => [
       type,
       await setting<JobStatus>("job:" + type),
     ]),
   );
+  const assets = await setting<AssetsConfig>("assets");
   return {
     config: await setup(),
-    assets: await setting<AssetsConfig>("assets"),
+    assets,
+    assetsAccess: assets ? await hasAssetsAccess(assets) : false,
     inventory: await setting<InventoryPointer>("inventory"),
     poll: await setting("poll-last"),
     hasKey: !!(
@@ -318,9 +324,14 @@ define(
     return true;
   },
 );
+define("createSchema", empty, async (_, ctx) => {
+  const id = await admin(ctx);
+  // Resolvers stop at 25 seconds, so leave room for the call in flight.
+  return { done: await bootstrap(id, Date.now() + 14_000) };
+});
 define(
   "adminJob",
-  z.object({ type: z.enum(["init", "seed", "reset", "poll"]) }),
+  z.object({ type: z.enum(["seed", "reset", "poll"]) }),
   async ({ type }, ctx) => {
     const id = await admin(ctx);
     return start(type === "poll" ? { type, force: true } : { type, actor: id });

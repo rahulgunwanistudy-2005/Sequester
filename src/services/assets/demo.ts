@@ -9,7 +9,7 @@ import { checkDigit } from "../gs1/gtin";
 import { familyKey, manufacturerKey } from "../matcher/match";
 import { parseRecall } from "../parser/parse";
 import { type AssetObject, getValue, quoteAql } from "./client";
-import { assetBody, bootstrap, requireAssets } from "./schema";
+import { assetBody, requireAssets } from "./schema";
 import { syncDevices } from "./inventory";
 
 const departments = [
@@ -33,7 +33,7 @@ interface Plan {
   epoch: string;
   numbers: string[];
 }
-type Connection = Awaited<ReturnType<typeof bootstrap>>;
+type Connection = Awaited<ReturnType<typeof requireAssets>>;
 type Type = keyof Connection["config"]["types"];
 
 function firstCode(rules: CodeSpec["lots"]) {
@@ -144,7 +144,7 @@ function demos(recall: Recall, spec: CodeSpec) {
 }
 
 export async function seedDemo(actor: string) {
-  const connection = await bootstrap(actor);
+  const connection = await requireAssets();
   const plan = await demoPlan();
   const { config, client } = connection;
   const inventories = {
@@ -213,7 +213,7 @@ export async function seedDemo(actor: string) {
     const associated = await ensure("Device Model", "model-" + index, {
       Name: model,
       Manufacturer: manufacturer,
-      "Model/Catalog No.": model,
+      "Model number": model,
       "UDI-DI": each,
       "Packaging DIs": id && id.gtin !== each ? id.gtin : "",
       "Product family": family,
@@ -222,7 +222,7 @@ export async function seedDemo(actor: string) {
     const alternate = await ensure("Device Model", "alternate-" + index, {
       Name: "Alternate " + model,
       Manufacturer: manufacturer,
-      "Model/Catalog No.": "DEMO-ALT-" + index,
+      "Model number": "DEMO-ALT-" + index,
       "Product family": family,
     });
     const packaging =
@@ -230,7 +230,7 @@ export async function seedDemo(actor: string) {
         ? await ensure("Device Model", "pack-" + index, {
             Name: model + " / each DI",
             Manufacturer: manufacturer,
-            "Model/Catalog No.": model,
+            "Model number": model,
             "UDI-DI": each,
             "Product family": family,
           })
@@ -272,7 +272,7 @@ export async function seedDemo(actor: string) {
     const model = await ensure("Device Model", "stock-" + index, {
       Name: name,
       Manufacturer: vendor,
-      "Model/Catalog No.": "DEMO-STOCK-" + prefix,
+      "Model number": "DEMO-STOCK-" + prefix,
       "Product family": family,
     });
     // Each request creates a native object. Small batches avoid an Assets burst.

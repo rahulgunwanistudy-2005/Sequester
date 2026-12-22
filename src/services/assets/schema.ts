@@ -7,7 +7,7 @@ const definitions = {
   Manufacturer: { "Normalised name": 0, Aliases: 0, "Demo key": 0 },
   "Device Model": {
     Manufacturer: "Manufacturer",
-    "Model/Catalog No.": 0,
+    "Model number": 0,
     "FDA Product Code": 0,
     "UDI-DI": 0,
     "Packaging DIs": 0,
@@ -61,9 +61,29 @@ export async function requireAssets() {
   return { config: settings, client: assetsClient(settings.workspaceId) };
 }
 
-export async function bootstrap(actor: string) {
+export async function hasAssetsAccess(config: AssetsConfig) {
+  try {
+    // Without a role Assets can answer with an empty list instead of a 403.
+    const types = await assetsClient(config.workspaceId).types(config.schemaId);
+    return types.some(({ id }) => id === config.types.Device.id);
+  } catch (error) {
+    if (
+      error instanceof DomainError &&
+      ["permission", "missing"].includes(error.code)
+    )
+      return false;
+    throw error;
+  }
+}
+
+/**
+ * Apps hold no Assets role until an admin grants one, so the signed-in admin
+ * creates the schema. Returns false when the invocation runs short of time;
+ * calling again resumes from the audit ledger.
+ */
+export async function bootstrap(actor: string, deadline: number) {
   const workspaceId = await findWorkspace();
-  const client = assetsClient(workspaceId);
+  const client = assetsClient(workspaceId, true);
   const existingSchema = async () =>
     (await client.schemas()).find((schema) => schema.objectSchemaKey === "SEQ");
   const schema =
@@ -81,12 +101,20 @@ export async function bootstrap(actor: string) {
     (await client.types(schema.id)).map((type) => [type.name, type]),
   );
   const types = {} as AssetsConfig["types"];
-  const iconId = (await client.icons())[0]?.id;
+  const icons = await client.icons();
+  const iconId = (
+    icons.find(({ name }) => /medical|hospital|health/i.test(name)) ?? icons[0]
+  )?.id;
   if (!iconId)
     throw new DomainError(
       "upstream",
       "Assets did not return a usable object type icon.",
     );
+  const referenceTypes = await client.referenceTypes();
+  const referenceId = (
+    referenceTypes.find(({ name }) => /^(reference|link)$/i.test(name)) ??
+    referenceTypes[0]
+  )?.id;
   for (const name of Object.keys(definitions) as TypeName[]) {
     const type =
       objects.get(name) ??
@@ -100,11 +128,12 @@ export async function bootstrap(actor: string) {
           client.createType({
             name,
             objectSchemaId: Number(schema.id),
-            iconId: Number(iconId),
+            iconId,
           }),
         reconcile: async () =>
           (await client.types(schema.id)).find((item) => item.name === name),
       }));
+    if (Date.now() > deadline) return false;
     const current = await client.attributes(type.id);
     const label = current.find((attribute) => attribute.label);
     if (!label)
@@ -120,7 +149,7 @@ export async function bootstrap(actor: string) {
         name: attribute,
         type: ref ? 1 : kind === 2 ? 2 : 0,
         ...(ref
-          ? { referenceObjectTypeId: Number(ref), typeValue: ref }
+          ? { typeValue: ref, additionalValue: referenceId }
           : kind !== 2
             ? { defaultTypeId: kind }
             : {}),
@@ -129,8 +158,10 @@ export async function bootstrap(actor: string) {
           ? { uniqueAttribute: true }
           : {}),
       };
+      const known = current.find((item) => item.name === attribute);
+      if (!known && Date.now() > deadline) return false;
       const saved =
-        current.find((item) => item.name === attribute) ??
+        known ??
         (await audited({
           id: "assets:attribute:" + type.id + ":" + attribute,
           actor,
@@ -150,7 +181,7 @@ export async function bootstrap(actor: string) {
   }
   const config = { workspaceId, schemaId: schema.id, types };
   await saveSetting("assets", config);
-  return { config, client };
+  return true;
 }
 
 export function assetBody(
