@@ -1,6 +1,6 @@
 # Sequester console
 
-Arcana UI Claude Design Pack 0.1.0 informed density, spacing and document treatment. The local `?surface=swatches` view compares three interpretations with Atlassian colors and typography.
+The Arcana UI design pack 0.1.0 informed density, spacing and document treatment. The local `?surface=swatches` view compares three interpretations with Atlassian colors and typography.
 
 | Preset    | Applied to Atlassian design tokens                                                   | Decision                                                                       |
 | --------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
