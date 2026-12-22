@@ -32,15 +32,17 @@ function App() {
         .then(({ view }) => view.theme.enable())
         .catch(() => undefined);
   }, []);
+  // The customer portal does not supply theme tokens to apps.
+  const ownTheme = isPreview || mode === "portal";
   useEffect(() => {
-    if (isPreview)
+    if (ownTheme)
       void setGlobalTheme({
         light: "light",
         dark: "dark",
         colorMode: dark ? "dark" : "light",
         typography: "typography",
       });
-  }, [dark]);
+  }, [dark, ownTheme]);
   if (error) return <Notice kind="danger">{error}</Notice>;
   if (!mode) return <Spinner label="Opening Sequester…" />;
   const main = mode === "home";

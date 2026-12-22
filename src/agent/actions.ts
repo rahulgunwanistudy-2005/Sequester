@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { enqueue } from "../consumers/jobs";
 import { migrate } from "../db/sql";
-import { admin, contextShape, team } from "../resolvers/access";
+import { admin, team, type Context } from "../resolvers/access";
 import { DomainError, fromError } from "../shared/errors";
 import { campaignOpen, classification, identifier } from "../shared/input";
 import { requirePermissions } from "../services/atlassian";
@@ -10,6 +10,14 @@ import { deviceStatus, setup } from "../services/campaign/service";
 import { recallNumber } from "../services/fda/client";
 import { recallFeed } from "../services/fda/store";
 import { listMatches } from "../services/matcher/repository";
+
+// Actions receive the platform context, which names the user under "principal".
+const invocation = z.object({
+  principal: z.object({ accountId: z.string() }).optional(),
+});
+const caller = (context: unknown): Context => ({
+  accountId: invocation.parse(context).principal?.accountId,
+});
 
 async function run(work: () => Promise<unknown>) {
   try {
@@ -24,7 +32,7 @@ async function run(work: () => Promise<unknown>) {
 
 export const check = (payload: unknown, context: unknown) =>
   run(async () => {
-    await team(contextShape.parse(context));
+    await team(caller(context));
     const { assetTagOrSerial } = z
       .object({ assetTagOrSerial: identifier })
       .parse(payload);
@@ -36,7 +44,7 @@ export const check = (payload: unknown, context: unknown) =>
   });
 export const active = (payload: unknown, context: unknown) =>
   run(async () => {
-    await team(contextShape.parse(context));
+    await team(caller(context));
     const filters = z
       .object({ classification: classification.optional() })
       .parse(payload);
@@ -44,7 +52,7 @@ export const active = (payload: unknown, context: unknown) =>
   });
 export const explain = (payload: unknown, context: unknown) =>
   run(async () => {
-    await team(contextShape.parse(context));
+    await team(caller(context));
     const { number, assetTag } = z
       .object({ number: recallNumber, assetTag: identifier })
       .parse(payload);
@@ -68,7 +76,7 @@ export const explain = (payload: unknown, context: unknown) =>
 export const open = (payload: unknown, context: unknown) =>
   run(async () => {
     const { number, includeProbable } = campaignOpen.parse(payload);
-    const actor = await admin(contextShape.parse(context));
+    const actor = await admin(caller(context));
     const { project } = await setup();
     if (!project)
       throw new DomainError(

@@ -994,3 +994,8 @@ dialog .actions {
   font: var(--ds-font-body-small);
   font-weight: var(--ds-font-weight-semibold);
 }
+
+.compact .input-action {
+  flex-wrap: wrap;
+  margin-block-end: var(--ds-space-150);
+}
