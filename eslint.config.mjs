@@ -7,7 +7,7 @@ export default tseslint.config(
   tseslint.configs.recommended,
   {
     files: ["**/*.{ts,tsx,mjs}"],
-    rules: { "no-console": ["error", { allow: ["error", "warn"] }] },
+    rules: { "no-console": ["error", { allow: ["error", "warn", "info"] }] },
     languageOptions: { globals: { process: "readonly" } },
   },
 );

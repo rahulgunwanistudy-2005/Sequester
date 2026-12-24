@@ -4,7 +4,15 @@ import {
   InvocationErrorCode,
 } from "@forge/events";
 import { publishGlobal } from "@forge/realtime";
-import { chunks, migrate, rows, saveSetting, setting, stamp } from "../db/sql";
+import {
+  migrate,
+  rows,
+  saveSetting,
+  setting,
+  settings,
+  sqlRequests,
+  stamp,
+} from "../db/sql";
 import { describe, DomainError, fromError } from "../shared/errors";
 import { seedDemo, resetDemo } from "../services/assets/demo";
 import { syncDevices } from "../services/assets/inventory";
@@ -12,12 +20,12 @@ import {
   applyCampaign,
   finishCampaign,
   prepareCampaign,
-  setup,
+  type Setup,
 } from "../services/campaign/service";
 import { daysAgo } from "../services/fda/client";
-import { cacheRecall, liveFDA } from "../services/fda/store";
+import { cacheRecalls, liveFDA } from "../services/fda/store";
 import { syncConnection } from "../services/graph/sync";
-import { matchInventory } from "../services/matcher/repository";
+import { dueNotices, matchNotices } from "../services/matcher/repository";
 import { enqueue, type Job, jobSchema } from "./jobs";
 
 async function notify() {
@@ -45,22 +53,22 @@ async function allConnections() {
     await enqueue({ type: "graph", id: connection_id });
 }
 
-// Notices share no rows, so a small group can run at the same time.
-async function each<T>(items: T[], run: (item: T) => Promise<unknown>) {
-  for (const group of chunks(items, 8)) await Promise.all(group.map(run));
+/** The scheduler asks this first, so an early tick never starts a job. */
+export async function pollDue() {
+  const saved = await settings("poll-last", "setup");
+  const last = saved<{ at: string }>("poll-last");
+  const hours = saved<Setup>("setup")?.pollHours ?? 1;
+  return {
+    last,
+    due:
+      !last || Date.now() - Date.parse(last.at) >= hours * 3_600_000 - 60_000,
+  };
 }
 
 async function poll(job: Extract<Job, { type: "poll" }>) {
-  const cached = await setting<{ at: string }>("poll-last");
-  if (
-    !job.force &&
-    !job.from &&
-    cached &&
-    Date.now() - Date.parse(cached.at) <
-      (await setup()).pollHours * 3_600_000 - 60_000
-  )
-    return;
-  const from = job.from ?? daysAgo(cached ? 14 : 90);
+  const { last, due } = await pollDue();
+  if (!job.force && !job.from && !due) return;
+  const from = job.from ?? daysAgo(last ? 14 : 90);
   const to = job.to ?? daysAgo(0);
   const skip = job.skip ?? 0;
   const fda = await liveFDA();
@@ -69,10 +77,8 @@ async function poll(job: Extract<Job, { type: "poll" }>) {
     skip,
     100,
   );
-  await each(page.records, async ({ recall, raw }) => {
-    await cacheRecall(recall, raw);
-    await matchInventory(recall.number);
-  });
+  await cacheRecalls(page.records);
+  await matchNotices(page.records.map(({ recall }) => recall.number));
   if (skip + page.count < page.total && page.count > 0) {
     if (skip + page.count >= 25_000)
       throw new DomainError(
@@ -86,17 +92,16 @@ async function poll(job: Extract<Job, { type: "poll" }>) {
   await allConnections();
 }
 
+const rematchPage = 120;
 async function rematch(job: Extract<Job, { type: "rematch" }>) {
-  const list = await rows<{ number: string }>(
-    `SELECT r.number FROM recall r LEFT JOIN campaign c ON c.id=r.number
-     WHERE r.number>? AND (r.report_date>=? OR c.state IN ('opening','open','closing'))
-     ORDER BY r.number LIMIT 60`,
+  const list = await dueNotices(
     job.before ?? "",
     daysAgo(90).replace(/^(\d{4})(\d\d)(\d\d)$/, "$1-$2-$3"),
+    rematchPage,
   );
-  await each(list, ({ number }) => matchInventory(number));
-  if (list.length === 60) {
-    await enqueue({ type: "rematch", before: list.at(-1)!.number });
+  await matchNotices(list);
+  if (list.length === rematchPage) {
+    await enqueue({ type: "rematch", before: list.at(-1)! });
     return "more";
   }
 }
@@ -121,7 +126,7 @@ async function work(job: Job) {
       await enqueue({ type: "rematch" });
       return;
     case "match":
-      await matchInventory(job.number);
+      await matchNotices([job.number]);
       await allConnections();
       return;
     case "rematch":
@@ -149,6 +154,7 @@ async function work(job: Job) {
 
 // Forge measures the serialized result, so a handler must never return undefined.
 export async function handler(event: AsyncEvent) {
+  const before = sqlRequests();
   await migrate();
   const job = jobSchema.parse(event.body);
   const key = jobKey(job);
@@ -160,6 +166,12 @@ export async function handler(event: AsyncEvent) {
     await status("working");
     const outcome = await work(job);
     if (outcome !== "more") await status("done");
+    console.info(
+      JSON.stringify({
+        job: job.type,
+        sqlRequests: sqlRequests() - before,
+      }),
+    );
     await notify();
   } catch (error) {
     const info = fromError(error);

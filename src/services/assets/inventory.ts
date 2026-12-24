@@ -2,13 +2,13 @@ import { randomUUID } from "node:crypto";
 import {
   chunks,
   limited,
-  marks,
   rows,
   saveSetting,
   setting,
   stamp,
   unpack,
   write,
+  writeRows,
 } from "../../db/sql";
 import type { Device, DeviceStatus } from "../../shared/domain";
 import { DomainError } from "../../shared/errors";
@@ -17,6 +17,7 @@ import { hibcKey, readHibc } from "../gs1/hibc";
 import { packagingReference, readDI } from "../gs1/gtin";
 import { manufacturerKey } from "../matcher/match";
 import { modelKey, normalizeIdentifier } from "../parser/identifiers";
+import { parserVersion } from "../parser/parse";
 import { type AssetObject, type Assets, getValue } from "./client";
 import {
   type AssetsConfig,
@@ -29,6 +30,7 @@ export interface InventoryPointer {
   generation: string;
   at: string;
   count: number;
+  parser?: number;
 }
 
 const date = (value: string) =>
@@ -98,16 +100,57 @@ async function reader({ client, config }: AssetsConnection) {
   return deviceReader(config, related);
 }
 
+// Assets touches this timestamp without changing anything the index uses.
+const fingerprint = (device: Device) =>
+  JSON.stringify(
+    Object.entries({ ...device, updatedAt: "" }).sort(([a], [b]) =>
+      a < b ? -1 : 1,
+    ),
+  );
+
+/** Compares Assets with the stored index itself, which holds also update. */
+async function unchanged(generation: string, devices: Device[]) {
+  const current = new Map(
+    devices.map((device) => [device.id, fingerprint(device)]),
+  );
+  let after = "";
+  let seen = 0;
+  while (true) {
+    const page = await rows<{ object_id: string; data: Device | string }>(
+      "SELECT object_id,data FROM device_index WHERE generation=? AND object_id>? ORDER BY object_id " +
+        limited(500),
+      generation,
+      after,
+    );
+    for (const { object_id, data } of page)
+      if (current.get(object_id) !== fingerprint(unpack(data))) return false;
+    seen += page.length;
+    if (page.length < 500) return seen === current.size;
+    after = page.at(-1)!.object_id;
+  }
+}
+
 export async function syncDevices() {
   const established = await requireAssets();
   const { client, config } = established;
   const convert = await reader(established);
-  const generation = randomUUID();
-  let count = 0;
+  const found: Device[] = [];
   for await (const page of client.query(
     "objectTypeId = " + config.types.Device.id + " ORDER BY Key",
-  )) {
-    const devices = page.map(convert);
+  ))
+    found.push(...page.map(convert));
+  const previous = await setting<InventoryPointer>("inventory");
+  // A new generation makes every notice match again, so keep an identical one.
+  if (
+    previous?.parser === parserVersion &&
+    (await unchanged(previous.generation, found))
+  ) {
+    const pointer = { ...previous, at: stamp() };
+    await saveSetting("inventory", pointer);
+    return pointer;
+  }
+  const generation = randomUUID();
+  for (const devices of chunks(found, 100)) {
     const records = devices.map((device) => {
       const each = readDI(device.di);
       return [
@@ -123,10 +166,9 @@ export async function syncDevices() {
         JSON.stringify(device),
       ];
     });
-    await write(
-      "INSERT INTO device_index (generation,object_id,asset_tag,serial,lot,model_key,di,package_ref,firm,data) VALUES " +
-        records.map(() => "(" + marks(10) + ")").join(","),
-      ...records.flat(),
+    await writeRows(
+      "INSERT INTO device_index (generation,object_id,asset_tag,serial,lot,model_key,di,package_ref,firm,data)",
+      records,
     );
     const keys = devices.flatMap((device) => {
       const identities = [
@@ -162,17 +204,17 @@ export async function syncDevices() {
         device.id,
       ]);
     });
-    for (const batch of chunks(keys, 200)) {
-      await write(
-        "INSERT INTO device_identity (generation,kind,value_key,object_id) VALUES " +
-          batch.map(() => "(?,?,?,?)").join(","),
-        ...batch.flat(),
-      );
-    }
-    count += devices.length;
+    await writeRows(
+      "INSERT INTO device_identity (generation,kind,value_key,object_id)",
+      keys,
+    );
   }
-  const pointer: InventoryPointer = { generation, at: stamp(), count };
-  const previous = await setting<InventoryPointer>("inventory");
+  const pointer: InventoryPointer = {
+    generation,
+    at: stamp(),
+    count: found.length,
+    parser: parserVersion,
+  };
   await saveSetting("inventory", pointer);
   if (previous) {
     // Keep one prior generation for readers that captured its pointer before the swap.

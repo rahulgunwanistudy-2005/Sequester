@@ -4,7 +4,7 @@ import { kvs } from "@forge/kvs";
 import { z } from "zod";
 import { enqueue, type Job } from "../consumers/jobs";
 import { type JobStatus } from "../consumers/handler";
-import { migrate, rows, saveSetting, setting } from "../db/sql";
+import { migrate, rows, saveSetting, setting, settings } from "../db/sql";
 import { describe, DomainError, fromError, ok } from "../shared/errors";
 import {
   campaignOpen,
@@ -107,15 +107,16 @@ define(
     await team(ctx);
     const records = await recallFeed(input);
     const last = records.at(-1);
+    const saved = await settings("poll-last", "job:poll", "inventory");
     return {
       records,
       next:
         records.length === 30 && last
           ? last.reportDate + "/" + last.number
           : "",
-      poll: await setting("poll-last"),
-      job: await setting("job:poll"),
-      inventory: await setting("inventory"),
+      poll: saved("poll-last"),
+      job: saved("job:poll"),
+      inventory: saved("inventory"),
     };
   },
 );
@@ -136,10 +137,16 @@ define("lookup", byNumber, async ({ number }, ctx) => {
 define("recall", byNumber, async ({ number }, ctx) => {
   await team(ctx);
   const { recall, spec } = await reading(number);
-  const [summary, matchJob] = await Promise.all([
+  const jobs = ["match", "open", "close"].map(
+    (type) => "job:" + type + ":" + number,
+  );
+  const [summary, saved] = await Promise.all([
     matchSummary(number),
-    setting<JobStatus>("job:match:" + number),
+    settings(...jobs),
   ]);
+  const [matchJob, opening, closing] = jobs.map((name) =>
+    saved<JobStatus>(name),
+  );
   if (!summary.current && (!matchJob || matchJob.phase === "done")) {
     // Older recalls can fall outside the next automatic FDA polling window.
     const key = "job:match:" + number;
@@ -164,8 +171,8 @@ define("recall", byNumber, async ({ number }, ctx) => {
     summary,
     matchJob,
     campaign: await campaign(number),
-    opening: await setting<JobStatus>("job:open:" + number),
-    closing: await setting<JobStatus>("job:close:" + number),
+    opening,
+    closing,
   };
 });
 define(
@@ -280,19 +287,20 @@ define(
 
 define("admin", empty, async (_, ctx) => {
   await admin(ctx);
-  const jobs = await Promise.all(
-    ["poll", "sync", "seed", "reset"].map(async (type) => [
-      type,
-      await setting<JobStatus>("job:" + type),
-    ]),
+  const types = ["poll", "sync", "seed", "reset"];
+  const saved = await settings(
+    "assets",
+    "inventory",
+    "poll-last",
+    ...types.map((type) => "job:" + type),
   );
-  const assets = await setting<AssetsConfig>("assets");
+  const assets = saved<AssetsConfig>("assets");
   return {
     config: await setup(),
     assets,
     assetsAccess: assets ? await hasAssetsAccess(assets) : false,
-    inventory: await setting<InventoryPointer>("inventory"),
-    poll: await setting("poll-last"),
+    inventory: saved<InventoryPointer>("inventory"),
+    poll: saved("poll-last"),
     hasKey: !!(
       (await kvs.getSecret("openfda-key")) || process.env.OPENFDA_API_KEY
     ),
@@ -302,7 +310,9 @@ define("admin", empty, async (_, ctx) => {
     audit: await rows(
       "SELECT at,action,actor,target,status FROM audit ORDER BY at DESC LIMIT 35",
     ),
-    jobs: Object.fromEntries(jobs),
+    jobs: Object.fromEntries(
+      types.map((type) => [type, saved<JobStatus>("job:" + type)]),
+    ),
   };
 });
 define(

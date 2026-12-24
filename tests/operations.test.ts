@@ -21,8 +21,9 @@ const fake = vi.hoisted(() => ({
     { at: string; status: string; result_json?: string }
   >(),
 }));
-vi.mock("../src/db/sql", async (importOriginal) => ({
-  chunks: (await importOriginal<typeof import("../src/db/sql")>()).chunks,
+vi.mock("../src/db/sql", () => ({
+  sqlRequests: () => 0,
+  settings: async () => (key: string) => fake.state.get(key),
   migrate: async () => undefined,
   setting: async (key: string) => fake.state.get(key),
   saveSetting: async (key: string, value: unknown) => {
@@ -65,15 +66,15 @@ vi.mock("../src/services/campaign/service", () => ({
   prepareCampaign: fake.prepare,
   applyCampaign: fake.open,
   finishCampaign: fake.close,
-  setup: async () => ({ pollHours: 1 }),
 }));
 vi.mock("../src/services/fda/store", () => ({
-  cacheRecall: fake.cache,
+  cacheRecalls: fake.cache,
   liveFDA: async () => ({ page: fake.page }),
 }));
 vi.mock("../src/services/graph/sync", () => ({ syncConnection: fake.graph }));
 vi.mock("../src/services/matcher/repository", () => ({
-  matchInventory: fake.match,
+  matchNotices: fake.match,
+  dueNotices: async () => [],
 }));
 
 import { handler } from "../src/consumers/handler";

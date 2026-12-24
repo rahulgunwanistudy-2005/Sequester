@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import api from "@forge/api";
 import { kvs } from "@forge/kvs";
-import { rows, stamp, unpack, write } from "../../db/sql";
+import { marks, rows, stamp, unpack, writeRows } from "../../db/sql";
 import type { CodeSpec, Coverage, Recall, Tier } from "../../shared/domain";
 import { DomainError } from "../../shared/errors";
 import { parseRecall, parserVersion } from "../parser/parse";
@@ -20,86 +20,128 @@ interface Cached {
   revision: string;
   changed_at: string;
 }
-export async function cacheRecall(recall: Recall, raw: unknown) {
-  const revision = digest(recall);
+
+/** Saves new and changed notices. An unchanged notice costs no write. */
+export async function cacheRecalls(
+  records: { recall: Recall; raw: unknown }[],
+) {
+  if (!records.length) return;
+  const known = new Map(
+    (
+      await rows<{ number: string; revision: string }>(
+        "SELECT number,revision FROM recall WHERE number IN (" +
+          marks(records.length) +
+          ")",
+        ...records.map(({ recall }) => recall.number),
+      )
+    ).map((row) => [row.number, row.revision]),
+  );
   const now = stamp();
-  await write(
-    `INSERT INTO recall (number,event_id,classification,status,firm,product,code,more_code,reason,report_date,initiation_date,distribution,raw_json,revision,changed_at,fetched_at)
-     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
-     ON DUPLICATE KEY UPDATE changed_at=IF(revision<>VALUES(revision),VALUES(changed_at),changed_at),
+  const changed = records
+    .map((record) => ({ ...record, revision: digest(record.recall) }))
+    .filter(({ recall, revision }) => known.get(recall.number) !== revision);
+  await writeRows(
+    "INSERT INTO recall (number,event_id,classification,status,firm,product,code,more_code,reason,report_date,initiation_date,distribution,raw_json,revision,changed_at,fetched_at)",
+    changed.map(({ recall, raw, revision }) => [
+      recall.number,
+      recall.eventId,
+      recall.classification,
+      recall.status,
+      recall.firm,
+      recall.product,
+      recall.code,
+      "", // raw_json holds the continuation. Two copies can exceed the request limit.
+      recall.reason,
+      recall.reportDate,
+      recall.initiatedDate,
+      recall.distribution,
+      JSON.stringify(raw),
+      revision,
+      now,
+      now,
+    ]),
+    `ON DUPLICATE KEY UPDATE changed_at=IF(revision<>VALUES(revision),VALUES(changed_at),changed_at),
      revision=VALUES(revision), event_id=VALUES(event_id), classification=VALUES(classification), status=VALUES(status),
      firm=VALUES(firm), product=VALUES(product), code=VALUES(code), more_code=VALUES(more_code), reason=VALUES(reason),
      report_date=VALUES(report_date), initiation_date=VALUES(initiation_date), distribution=VALUES(distribution),
      raw_json=VALUES(raw_json), fetched_at=VALUES(fetched_at)`,
-    recall.number,
-    recall.eventId,
-    recall.classification,
-    recall.status,
-    recall.firm,
-    recall.product,
-    recall.code,
-    "", // raw_json holds the continuation. Two copies can exceed the request limit.
-    recall.reason,
-    recall.reportDate,
-    recall.initiatedDate,
-    recall.distribution,
-    JSON.stringify(raw),
-    revision,
-    now,
-    now,
   );
-  return revision;
 }
+export const cacheRecall = (recall: Recall, raw: unknown) =>
+  cacheRecalls([{ recall, raw }]);
+
+const missing = () =>
+  new DomainError(
+    "missing",
+    "This FDA recall is not in the local register. Look it up by recall number.",
+  );
 
 export async function cachedRecall(number: string) {
   const [row] = await rows<Cached>(
     "SELECT number,raw_json,revision,changed_at FROM recall WHERE number=?",
     number,
   );
-  if (!row)
-    throw new DomainError(
-      "missing",
-      "This FDA recall is not in the local register. Look it up by recall number.",
-    );
+  if (!row) throw missing();
   return { ...row, recall: readRecall(unpack(row.raw_json)) };
 }
 
+interface ParsedRow extends Cached {
+  parsed_revision: string | null;
+  parser_version: number | null;
+  spec_json: CodeSpec | string | null;
+}
+
+/** Reads notices with their interpretation, parsing only what is out of date. */
+export async function readings(numbers: string[]) {
+  if (!numbers.length) return [];
+  const found = await rows<ParsedRow>(
+    `SELECT r.number,r.raw_json,r.revision,r.changed_at,
+      p.revision AS parsed_revision,p.parser_version,p.spec_json
+     FROM recall r LEFT JOIN recall_parse p ON p.number=r.number
+     WHERE r.number IN (${marks(numbers.length)})`,
+    ...numbers,
+  );
+  const parsed: unknown[][] = [];
+  const results = found.map(
+    ({ parsed_revision, parser_version, spec_json, ...row }) => {
+      const cached = { ...row, recall: readRecall(unpack(row.raw_json)) };
+      const current =
+        parsed_revision === row.revision && parser_version === parserVersion;
+      const saved =
+        current && spec_json ? unpack<CodeSpec | null>(spec_json) : null;
+      if (saved) return { ...cached, spec: saved };
+      const spec = parseRecall(cached.recall);
+      if (!current) {
+        const serialized = JSON.stringify(spec);
+        // Forge SQL caps a query at 1 MiB. Oversized specs are reconstructed from the public cache.
+        const savedSpec =
+          Buffer.byteLength(JSON.stringify(serialized)) <= 900_000
+            ? serialized
+            : "null";
+        parsed.push([
+          row.number,
+          parserVersion,
+          row.revision,
+          savedSpec,
+          spec.confidence,
+          stamp(),
+        ]);
+      }
+      return { ...cached, spec };
+    },
+  );
+  await writeRows(
+    "INSERT INTO recall_parse (number,parser_version,revision,spec_json,coverage,parsed_at)",
+    parsed,
+    "ON DUPLICATE KEY UPDATE parser_version=VALUES(parser_version),revision=VALUES(revision),spec_json=VALUES(spec_json),coverage=VALUES(coverage),parsed_at=VALUES(parsed_at)",
+  );
+  return results;
+}
+
 export async function reading(number: string) {
-  const cached = await cachedRecall(number);
-  const [previous] = await rows<{
-    revision: string;
-    parser_version: number;
-    spec_json: CodeSpec | string;
-  }>(
-    "SELECT revision,parser_version,spec_json FROM recall_parse WHERE number=?",
-    number,
-  );
-  if (
-    previous?.revision === cached.revision &&
-    previous.parser_version === parserVersion
-  ) {
-    const cachedSpec = unpack<CodeSpec | null>(previous.spec_json);
-    if (cachedSpec) return { ...cached, spec: cachedSpec };
-    return { ...cached, spec: parseRecall(cached.recall) };
-  }
-  const spec = parseRecall(cached.recall);
-  const serialized = JSON.stringify(spec);
-  // Forge SQL caps a query at 1 MiB. Oversized specs are reconstructed from the public cache.
-  const savedSpec =
-    Buffer.byteLength(JSON.stringify(serialized)) <= 900_000
-      ? serialized
-      : "null";
-  await write(
-    `INSERT INTO recall_parse (number,parser_version,revision,spec_json,coverage,parsed_at) VALUES (?,?,?,?,?,?)
-     ON DUPLICATE KEY UPDATE parser_version=VALUES(parser_version),revision=VALUES(revision),spec_json=VALUES(spec_json),coverage=VALUES(coverage),parsed_at=VALUES(parsed_at)`,
-    number,
-    parserVersion,
-    cached.revision,
-    savedSpec,
-    spec.confidence,
-    stamp(),
-  );
-  return { ...cached, spec };
+  const [found] = await readings([number]);
+  if (!found) throw missing();
+  return found;
 }
 
 interface FeedFilter {

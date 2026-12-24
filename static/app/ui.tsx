@@ -153,14 +153,26 @@ export function useData<T>(
   return { ...state, refresh };
 }
 
-/** Repeats a read while a background job is running. */
+/**
+ * Repeats a read while a background job is running. Finished jobs also announce
+ * themselves, so a long wait slows down and a hidden tab stops asking.
+ */
 export function usePolling(active: boolean, refresh: () => void) {
   const latest = useRef(refresh);
   latest.current = refresh;
   useEffect(() => {
     if (!active) return;
-    const timer = setInterval(() => latest.current(), 4000);
-    return () => clearInterval(timer);
+    let delay = 4000;
+    let timer: ReturnType<typeof setTimeout>;
+    const next = () => {
+      timer = setTimeout(() => {
+        if (!document.hidden) latest.current();
+        delay = Math.min(delay * 1.3, 60_000);
+        next();
+      }, delay);
+    };
+    next();
+    return () => clearTimeout(timer);
   }, [active]);
 }
 

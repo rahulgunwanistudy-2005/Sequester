@@ -1,12 +1,13 @@
 import { z } from "zod";
 import { migrate, setting } from "../db/sql";
+import { pollDue } from "../consumers/handler";
 import { enqueue } from "../consumers/jobs";
 import type { AssetsConfig } from "../services/assets/schema";
 import { connectionChanged } from "../services/graph/sync";
 
 export async function hourly() {
   await migrate();
-  await enqueue({ type: "poll" });
+  if ((await pollDue()).due) await enqueue({ type: "poll" });
   return true;
 }
 export async function nightly() {
